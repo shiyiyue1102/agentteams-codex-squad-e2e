@@ -1,0 +1,8 @@
+# 运行时数据库与 Python 缓存不入库
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+__pycache__/
+*.pyc
+*.pyo
