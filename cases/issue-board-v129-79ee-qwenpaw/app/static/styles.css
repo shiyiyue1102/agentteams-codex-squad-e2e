@@ -1,0 +1,436 @@
+/* 事项管理板样式 — 零外部依赖（无 CDN / 外部字体 / 图标库）。
+   响应式目标：375×667 与 1280×800 视口均无横向溢出。 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+    "Noto Sans CJK SC", sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #1f2933;
+  background: #f2f4f7;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.site-header {
+  padding: 20px 16px 8px;
+  text-align: center;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 1px;
+}
+
+.site-header .subtitle {
+  margin: 6px 0 0;
+  color: #616e7c;
+  font-size: 13px;
+}
+
+.container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 8px 16px 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e4e7eb;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0 0 16px;
+  min-width: 0;
+}
+
+.card-title {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+/* ---------- 表单 ---------- */
+
+.create-form .field {
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.create-form label,
+.edit-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #3e4c59;
+}
+
+.required {
+  color: #c0392b;
+}
+
+input[type="text"],
+input[type="search"],
+textarea,
+select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid #2f80ed;
+  outline-offset: 1px;
+  border-color: #2f80ed;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.field-row .field {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  appearance: none;
+  display: inline-block;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1f2933;
+  background: #f5f7fa;
+  border: 1px solid #cbd2d9;
+  border-radius: 6px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.btn:hover:not(:disabled) {
+  background: #e4e7eb;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #2f80ed;
+  border-color: #2f80ed;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #1c68d1;
+}
+
+.btn-danger {
+  color: #a93226;
+  border-color: #e6b0aa;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #fdedec;
+}
+
+/* ---------- 工具栏：搜索 / 筛选 ---------- */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.search-box {
+  display: flex;
+  flex: 1 1 220px;
+  gap: 8px;
+  min-width: 0;
+}
+
+.search-box input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.search-box .btn {
+  flex: 0 0 auto;
+}
+
+.filter-box {
+  flex: 0 1 160px;
+  min-width: 0;
+}
+
+.status-filter {
+  width: 100%;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 反馈区 ---------- */
+
+.feedback {
+  min-height: 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 13px;
+  border-radius: 6px;
+}
+
+.feedback:not(:empty) {
+  padding: 8px 10px;
+  border: 1px solid transparent;
+}
+
+.feedback-success {
+  background: #e8f6ef;
+  border-color: #a9dfbf !important;
+  color: #1e7145;
+}
+
+.feedback-error {
+  background: #fdedec;
+  border-color: #e6b0aa !important;
+  color: #a93226;
+}
+
+/* ---------- 列表 ---------- */
+
+.issue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.issue-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+  background: #fbfcfd;
+  min-width: 0;
+}
+
+.issue-main {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.issue-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.issue-description {
+  margin: 0 0 8px;
+  color: #52606d;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.issue-description:empty::before {
+  content: "（无描述）";
+  color: #9aa5b1;
+}
+
+.issue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-status-todo { background: #eef2f7; color: #3e4c59; border-color: #cbd2d9; }
+.badge-status-doing { background: #eaf3fd; color: #1c68d1; border-color: #a9cdf5; }
+.badge-status-done { background: #e8f6ef; color: #1e7145; border-color: #a9dfbf; }
+
+.badge-priority-low { background: #f4f6f8; color: #616e7c; border-color: #d3d9e0; }
+.badge-priority-medium { background: #fef5e7; color: #9c640c; border-color: #f5d6a0; }
+.badge-priority-high { background: #fdedec; color: #a93226; border-color: #e6b0aa; }
+
+.issue-updated {
+  color: #7b8794;
+  font-size: 12px;
+}
+
+.issue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.issue-actions select {
+  width: auto;
+  min-width: 96px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.issue-actions .btn {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* ---------- 编辑表单（项内内联） ---------- */
+
+.edit-form {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  border: 1px dashed #9fb3c8;
+  border-radius: 8px;
+  background: #fff;
+  min-width: 0;
+}
+
+.edit-form .field-row {
+  gap: 10px;
+}
+
+.edit-form .form-actions {
+  justify-content: flex-end;
+}
+
+/* ---------- 空态 ---------- */
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+  color: #7b8794;
+  border: 1px dashed #cbd2d9;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* ---------- 分页 ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.page-info {
+  font-size: 14px;
+  color: #3e4c59;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 页脚 ---------- */
+
+.site-footer {
+  text-align: center;
+  color: #9aa5b1;
+  font-size: 12px;
+  padding: 8px 16px 24px;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- 窄屏（375px）适配 ---------- */
+
+@media (max-width: 480px) {
+  .issue-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .issue-actions {
+    justify-content: flex-start;
+  }
+
+  .issue-actions select {
+    flex: 1 1 auto;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-box {
+    flex: 1 1 auto;
+  }
+}

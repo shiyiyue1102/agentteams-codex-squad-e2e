@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事项管理板</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>事项管理板</h1>
+    <p class="subtitle">Python 标准库 + SQLite · 本地运行 · 重启数据不丢失</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="card-title">新增事项</h2>
+      <form id="create-form" data-test="create-form" class="create-form" novalidate>
+        <div class="field">
+          <label for="title-input">标题 <span class="required">*</span></label>
+          <input id="title-input" data-test="title-input" type="text"
+                 placeholder="必填，去除首尾空白后 1–80 字" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="description-input">描述</label>
+          <textarea id="description-input" data-test="description-input" rows="2"
+                    placeholder="可选，最长 2000 字"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="status-select">状态</label>
+            <select id="status-select" data-test="status-select">
+              <option value="todo" selected>待办</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority-select">优先级</label>
+            <select id="priority-select" data-test="priority-select">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="create-submit" data-test="create-submit" type="submit"
+                  class="btn btn-primary">新增事项</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div class="search-box">
+          <input id="search-input" data-test="search-input" type="search"
+                 placeholder="关键词搜索标题 / 描述，回车或点击搜索" autocomplete="off">
+          <button id="search-submit" data-test="search-submit" type="button"
+                  class="btn">搜索</button>
+        </div>
+        <div class="filter-box">
+          <label for="status-filter" class="visually-hidden">状态筛选</label>
+          <select id="status-filter" data-test="status-filter" class="status-filter">
+            <option value="" selected>全部状态</option>
+            <option value="todo">待办</option>
+            <option value="doing">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="feedback" data-test="feedback" class="feedback" aria-live="polite"></div>
+
+      <div id="issue-list" data-test="issue-list" class="issue-list"></div>
+
+      <div id="empty-state" data-test="empty-state" class="empty-state" hidden></div>
+
+      <nav class="pagination" aria-label="分页导航">
+        <button id="prev-page" data-test="prev-page" type="button" class="btn"
+                disabled>上一页</button>
+        <span id="page-info" data-test="page-info" class="page-info">1 / 1</span>
+        <button id="next-page" data-test="next-page" type="button" class="btn"
+                disabled>下一页</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>事项管理应用 · cases/issue-board-v129-79ee-qwenpaw</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
