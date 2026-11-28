@@ -1,0 +1,525 @@
+/* 事项管理应用样式：桌面与 375px 移动视口均无横向溢出 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+}
+
+body {
+  background: #f4f5f7;
+  color: #1f2430;
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.app {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.app-header {
+  margin-bottom: 16px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.02em;
+}
+
+.app-subtitle {
+  margin: 4px 0 0;
+  color: #5c6472;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  max-width: 100%;
+}
+
+.panel-title {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 表单与工具栏 */
+
+.item-form,
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field-grow {
+  grid-column: 1 / -1;
+}
+
+.field-label {
+  font-size: 0.8125rem;
+  color: #4a5262;
+  font-weight: 600;
+}
+
+.field-label-spacer {
+  display: none;
+}
+
+.field-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid #c9ced8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.input:focus {
+  outline: 2px solid #3b6ef5;
+  outline-offset: 1px;
+  border-color: #3b6ef5;
+}
+
+.input[aria-invalid="true"] {
+  border-color: #c0392b;
+}
+
+.toolbar-note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button {
+  appearance: none;
+  border: 1px solid #c9ced8;
+  background: #ffffff;
+  color: #1f2430;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+.button:hover:not(:disabled) {
+  border-color: #9aa3b2;
+  background: #f7f8fa;
+}
+
+.button:focus-visible {
+  outline: 2px solid #3b6ef5;
+  outline-offset: 1px;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: #3b6ef5;
+  border-color: #3b6ef5;
+  color: #ffffff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #2f5cd8;
+  border-color: #2f5cd8;
+}
+
+.button-danger {
+  background: #d64545;
+  border-color: #d64545;
+  color: #ffffff;
+}
+
+.button-danger:hover:not(:disabled) {
+  background: #bd3a3a;
+  border-color: #bd3a3a;
+}
+
+.button-small {
+  padding: 5px 10px;
+  font-size: 0.8125rem;
+}
+
+/* 反馈区 */
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  max-width: 100%;
+}
+
+.feedback[hidden] {
+  display: none;
+}
+
+.feedback-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.feedback-close {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 2px;
+}
+
+.feedback-loading {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
+}
+
+.feedback-success {
+  background: #e9f7ef;
+  border-color: #b7e4c7;
+  color: #1b5e37;
+}
+
+.feedback-error {
+  background: #fdecec;
+  border-color: #f5c2c2;
+  color: #8c2020;
+}
+
+/* 列表 */
+
+.list-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.list-summary {
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  color: #5c6472;
+  overflow-wrap: anywhere;
+  flex: 1 1 100%;
+}
+
+.item-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.item-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: start;
+  border: 1px solid #e2e5ea;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fbfcfd;
+  max-width: 100%;
+}
+
+.item-main {
+  grid-column: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 8px;
+}
+
+.item-id {
+  font-size: 0.75rem;
+  color: #7b8494;
+  font-variant-numeric: tabular-nums;
+}
+
+.item-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.75rem;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-status-todo {
+  background: #eef1f5;
+  border-color: #d5dbe4;
+  color: #465063;
+}
+
+.badge-status-in_progress {
+  background: #fff5e0;
+  border-color: #f3d9a4;
+  color: #7a5200;
+}
+
+.badge-status-done {
+  background: #e9f7ef;
+  border-color: #b7e4c7;
+  color: #1b5e37;
+}
+
+.badge-priority-low {
+  background: #eef7ff;
+  border-color: #c7e0f7;
+  color: #1d4e79;
+}
+
+.badge-priority-medium {
+  background: #f3eefe;
+  border-color: #d9c9f7;
+  color: #4b2f8f;
+}
+
+.badge-priority-high {
+  background: #fdecec;
+  border-color: #f5c2c2;
+  color: #8c2020;
+}
+
+.item-meta {
+  grid-column: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.75rem;
+  color: #6b7280;
+  overflow-wrap: anywhere;
+}
+
+.item-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+}
+
+.status-select {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 8px;
+  font-size: 0.8125rem;
+}
+
+.empty-state {
+  margin: 8px 0 0;
+  padding: 24px 12px;
+  text-align: center;
+  color: #6b7280;
+  border: 1px dashed #c9ced8;
+  border-radius: 10px;
+  background: #fafbfc;
+  overflow-wrap: anywhere;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.page-info {
+  font-size: 0.8125rem;
+  color: #4a5262;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.app-footer {
+  color: #6b7280;
+  font-size: 0.8125rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* 删除确认弹层 */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 30, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 12px 32px rgba(15, 20, 30, 0.25);
+}
+
+.confirm-text {
+  margin: 0 0 16px;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.modal-actions {
+  justify-content: flex-end;
+}
+
+/* 移动视口：堆叠布局，避免横向溢出 */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .app {
+    padding: 16px 12px 32px;
+  }
+
+  .panel {
+    padding: 14px 12px;
+  }
+
+  .item-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item-actions {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+  }
+
+  .item-actions .button,
+  .item-actions .status-select {
+    flex: 1 1 auto;
+  }
+
+  .button-row .button {
+    flex: 1 1 auto;
+  }
+
+  .pagination {
+    gap: 8px;
+  }
+
+  .pagination .button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-title {
+    font-size: 1.4rem;
+  }
+
+  .item-form,
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

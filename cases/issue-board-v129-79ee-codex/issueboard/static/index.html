@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事项管理</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1 class="app-title">事项管理</h1>
+    <p class="app-subtitle">Python 标准库 HTTP 服务 + SQLite · 前端零外部依赖</p>
+  </header>
+
+  <div class="feedback" id="feedback" role="status" aria-live="polite" hidden>
+    <span class="feedback-text" id="feedback-text"></span>
+    <button type="button" class="feedback-close" id="feedback-close" aria-label="关闭提示">×</button>
+  </div>
+
+  <section class="panel" aria-labelledby="form-heading">
+    <h2 class="panel-title" id="form-heading">新增事项</h2>
+    <form class="item-form" id="item-form" novalidate>
+      <div class="field field-grow">
+        <label class="field-label" for="title-input">标题</label>
+        <input class="input" id="title-input" name="title" type="text" maxlength="80"
+               placeholder="必填，去除两端空白后最长 80 字" autocomplete="off">
+        <p class="field-hint">
+          <span id="title-count">0</span> / <span id="title-max">80</span> 字（按 Unicode 码点计数，服务端为最终校验）
+        </p>
+      </div>
+      <div class="field">
+        <label class="field-label" for="status-input">状态</label>
+        <select class="input" id="status-input" name="status"></select>
+      </div>
+      <div class="field">
+        <label class="field-label" for="priority-input">优先级</label>
+        <select class="input" id="priority-input" name="priority"></select>
+      </div>
+      <div class="field field-actions">
+        <span class="field-label-spacer" aria-hidden="true"></span>
+        <div class="button-row">
+          <button class="button button-primary" type="submit" id="submit-button">新增</button>
+          <button class="button" type="button" id="cancel-button" hidden>取消编辑</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel" aria-labelledby="toolbar-heading">
+    <h2 class="panel-title visually-hidden" id="toolbar-heading">搜索与筛选</h2>
+    <div class="toolbar">
+      <div class="field field-grow">
+        <label class="field-label" for="search-input">关键词搜索</label>
+        <input class="input" id="search-input" type="search" placeholder="按标题子串搜索，输入后自动触发"
+               autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="field-label" for="status-filter">状态筛选</label>
+        <select class="input" id="status-filter">
+          <option value="">全部</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="field-label" id="search-hint-label">搜索方式</span>
+        <p class="toolbar-note" aria-labelledby="search-hint-label">
+          输入去抖 300ms 自动搜索，回车立即搜索；变更后回到第 1 页。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="list-heading">
+    <div class="list-header">
+      <h2 class="panel-title" id="list-heading">事项列表</h2>
+      <p class="list-summary" id="list-summary"></p>
+    </div>
+
+    <ul class="item-list" id="item-list"></ul>
+
+    <p class="empty-state" id="empty-state" hidden></p>
+
+    <nav class="pagination" aria-label="分页">
+      <button class="button" type="button" id="prev-button">上一页</button>
+      <span class="page-info" id="page-info"></span>
+      <button class="button" type="button" id="next-button">下一页</button>
+    </nav>
+  </section>
+
+  <footer class="app-footer">
+    <p>数据保存在本机 SQLite 文件中，刷新页面或重启服务后仍然保留。</p>
+  </footer>
+</div>
+
+<div class="modal" id="confirm-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirm-heading"
+       aria-describedby="confirm-text">
+    <h2 class="panel-title" id="confirm-heading">删除确认</h2>
+    <p class="confirm-text" id="confirm-text"></p>
+    <div class="button-row modal-actions">
+      <button class="button" type="button" id="confirm-cancel">取消</button>
+      <button class="button button-danger" type="button" id="confirm-ok">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
