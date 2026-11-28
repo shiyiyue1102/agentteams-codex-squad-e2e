@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="本地运行的事项管理应用：新增、编辑、删除、状态、优先级、搜索、筛选、分页与持久化">
+  <title>事项管理 · 本地看板</title>
+  <!-- 内联空图标：避免浏览器自动请求 /favicon.ico 产生 404，且不引入任何外部资源 -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-title">事项管理</h1>
+      <p class="app-subtitle">Python 标准库 + SQLite + 原生前端，数据保存在本地，重启不丢失</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="create-heading">
+      <h2 class="card-title" id="create-heading">新增事项</h2>
+      <form class="create-form" data-test="create-form" id="create-form" novalidate>
+        <div class="field">
+          <label for="title-input">标题（必填，去首尾空白后 1–80 字）</label>
+          <input type="text" id="title-input" data-test="title-input" name="title"
+                 placeholder="例如：修复登录页样式" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="description-input">描述（可选，最长 2000 字）</label>
+          <textarea id="description-input" data-test="description-input" name="description"
+                    rows="3" placeholder="补充说明，可留空"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="status-select">状态</label>
+            <select id="status-select" data-test="status-select" name="status">
+              <option value="todo">待办</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority-select">优先级</label>
+            <select id="priority-select" data-test="priority-select" name="priority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" data-test="create-submit">新增事项</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="feedback" id="feedback" data-test="feedback" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" aria-labelledby="list-heading">
+      <h2 class="card-title" id="list-heading">事项列表</h2>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <label class="visually-hidden" for="search-input">关键词搜索</label>
+          <input type="search" id="search-input" data-test="search-input"
+                 placeholder="输入关键词后回车或点击搜索" autocomplete="off">
+          <button type="button" class="btn" data-test="search-submit" id="search-submit">搜索</button>
+        </div>
+        <div class="filter-box">
+          <label for="status-filter">状态筛选</label>
+          <select id="status-filter" data-test="status-filter">
+            <option value="">全部</option>
+            <option value="todo">待办</option>
+            <option value="doing">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="result-summary" id="result-summary" data-test="result-summary"></p>
+
+      <div class="issue-list" id="issue-list" data-test="issue-list"></div>
+
+      <p class="empty-state" id="empty-state" data-test="empty-state" hidden></p>
+
+      <div class="pager">
+        <button type="button" class="btn" data-test="prev-page" id="prev-page">上一页</button>
+        <span class="page-info" id="page-info" data-test="page-info">1 / 1</span>
+        <button type="button" class="btn" data-test="next-page" id="next-page">下一页</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>接口：<code>GET/POST /api/issues</code>、<code>GET/PATCH/DELETE /api/issues/{id}</code>、<code>GET /api/health</code></p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
