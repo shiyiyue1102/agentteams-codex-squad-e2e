@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事项看板 · Issue Board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>事项看板</h1>
+
+    <div id="feedback" class="feedback" role="status" hidden></div>
+
+    <section class="card form-card" aria-labelledby="form-title">
+      <h2 id="form-title">新增事项</h2>
+      <form id="item-form" novalidate>
+        <div class="field">
+          <label for="title">标题 <span class="req">*</span></label>
+          <input id="title" name="title" type="text" maxlength="80"
+                 placeholder="输入标题（必填，最长 80 字）" autocomplete="off">
+          <div class="hint"><span id="title-count">0</span>/80</div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="status">状态</label>
+            <select id="status" name="status">
+              <option value="todo" selected>待办</option>
+              <option value="in_progress">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority">优先级</label>
+            <select id="priority" name="priority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="description">描述（可选）</label>
+          <textarea id="description" name="description" rows="3"
+                    placeholder="可选的描述信息"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn primary">创建</button>
+          <button type="button" id="cancel-btn" class="btn" hidden>取消编辑</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="toolbar" aria-label="搜索与筛选">
+      <input id="search" type="search" placeholder="搜索关键词（标题 / 描述）" autocomplete="off">
+      <select id="filter-status" aria-label="状态筛选">
+        <option value="">全部状态</option>
+        <option value="todo">待办</option>
+        <option value="in_progress">进行中</option>
+        <option value="done">已完成</option>
+      </select>
+    </section>
+
+    <section id="list" class="list" aria-live="polite" aria-label="事项列表"></section>
+
+    <nav class="pager" aria-label="分页">
+      <button id="prev-page" class="btn" type="button">上一页</button>
+      <span id="page-info"></span>
+      <button id="next-page" class="btn" type="button">下一页</button>
+    </nav>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
