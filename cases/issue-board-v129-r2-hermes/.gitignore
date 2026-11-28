@@ -1,0 +1,4 @@
+# SQLite 数据库为运行时产物，不入库
+data/
+__pycache__/
+*.pyc
