@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事项管理</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <h1>事项管理</h1>
+    <p class="subtitle">issue-board-v129-79ee-hermes · 本地事项看板</p>
+  </header>
+
+  <main class="layout">
+    <!-- 新增 / 编辑表单 -->
+    <section class="card form-card" aria-labelledby="form-title">
+      <h2 id="form-title">新增事项</h2>
+      <form id="item-form" novalidate>
+        <div class="field">
+          <label for="f-title">标题 <span class="req">*</span>（必填，最长 80 字）</label>
+          <input id="f-title" name="title" type="text" maxlength="200"
+                 placeholder="请输入事项标题" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="f-desc">描述（可选，最长 500 字）</label>
+          <textarea id="f-desc" name="description" rows="3"
+                    placeholder="请输入事项描述"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-status">状态</label>
+            <select id="f-status" name="status">
+              <option value="todo" selected>待办</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-priority">优先级</label>
+            <select id="f-priority" name="priority">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button id="submit-btn" type="submit" class="btn btn-primary">新增</button>
+          <button id="cancel-edit-btn" type="button" class="btn btn-ghost" hidden>取消编辑</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 列表区 -->
+    <section class="card list-card" aria-labelledby="list-title">
+      <h2 id="list-title">事项列表</h2>
+
+      <div class="toolbar">
+        <div class="toolbar-search">
+          <input id="search-input" type="search" placeholder="关键词搜索（标题/描述）"
+                 aria-label="关键词搜索">
+          <button id="search-btn" type="button" class="btn">搜索</button>
+        </div>
+        <div class="toolbar-filter" role="group" aria-label="状态筛选">
+          <button type="button" class="chip is-active" data-status="">全部</button>
+          <button type="button" class="chip" data-status="todo">待办</button>
+          <button type="button" class="chip" data-status="doing">进行中</button>
+          <button type="button" class="chip" data-status="done">已完成</button>
+        </div>
+      </div>
+
+      <div id="list-container" class="list" aria-live="polite">
+        <!-- 列表项或空态由 app.js 渲染 -->
+      </div>
+
+      <div class="pagination">
+        <button id="prev-btn" type="button" class="btn" disabled>上一页</button>
+        <span id="page-info" class="page-info">第 1 / 1 页，共 0 条</span>
+        <button id="next-btn" type="button" class="btn" disabled>下一页</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
