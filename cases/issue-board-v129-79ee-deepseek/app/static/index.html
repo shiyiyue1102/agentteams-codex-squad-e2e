@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>事项管理</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>事项管理</h1>
+      <p class="subtitle">本地运行 · Python 标准库 + SQLite · 原生前端</p>
+    </header>
+
+    <!-- 全局反馈条（toast 容器） -->
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- 新增表单 -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">新增事项</h2>
+      <form id="issue-form" class="form" novalidate>
+        <div class="field">
+          <label for="title-input">标题 <span class="req">*</span></label>
+          <input
+            id="title-input"
+            name="title"
+            type="text"
+            maxlength="80"
+            placeholder="请输入标题（最多 80 字）"
+            autocomplete="off"
+          />
+          <div class="field-hint">
+            <span id="title-count" class="count">0/80</span>
+            <span id="title-error" class="inline-error" hidden></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="desc-input">描述</label>
+          <textarea
+            id="desc-input"
+            name="description"
+            rows="3"
+            placeholder="可选，最多 2000 字"
+          ></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="priority-input">优先级</label>
+            <select id="priority-input" name="priority"></select>
+          </div>
+          <div class="field">
+            <label for="status-input">状态</label>
+            <select id="status-input" name="status"></select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button id="submit-btn" type="submit" class="btn btn-primary">创建事项</button>
+          <button id="reset-btn" type="button" class="btn btn-ghost">清空</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 工具栏：搜索 + 筛选 -->
+    <section class="card" aria-labelledby="toolbar-title">
+      <h2 id="toolbar-title">查找</h2>
+      <div class="toolbar">
+        <div class="toolbar-field">
+          <label for="search-input" class="visually-hidden">关键词搜索</label>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="搜索标题或描述…"
+            autocomplete="off"
+          />
+          <button id="search-btn" type="button" class="btn btn-primary">搜索</button>
+          <button id="clear-search-btn" type="button" class="btn btn-ghost">清空</button>
+        </div>
+        <div class="toolbar-field">
+          <label for="filter-status">状态筛选</label>
+          <select id="filter-status"></select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 列表 -->
+    <section class="card" aria-labelledby="list-title">
+      <div class="list-header">
+        <h2 id="list-title">事项列表</h2>
+        <span id="result-count" class="result-count"></span>
+        <span id="loading-indicator" class="loading" hidden>加载中…</span>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden></div>
+
+      <ul id="issue-list" class="issue-list"></ul>
+
+      <!-- 分页控件 -->
+      <nav class="pagination" aria-label="分页">
+        <button id="prev-page" type="button" class="btn btn-ghost">上一页</button>
+        <span id="page-info" class="page-info"></span>
+        <button id="next-page" type="button" class="btn btn-ghost">下一页</button>
+      </nav>
+    </section>
+
+    <footer class="app-footer">
+      <span>Issue Board v1.2.9 · deepseek · 关联 Issue #112</span>
+    </footer>
+  </div>
+
+  <!-- 编辑弹层 -->
+  <div id="edit-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+      <h2 id="edit-modal-title">编辑事项</h2>
+      <form id="edit-form" class="form" novalidate>
+        <input type="hidden" id="edit-id" />
+        <div class="field">
+          <label for="edit-title">标题 <span class="req">*</span></label>
+          <input id="edit-title" type="text" maxlength="80" autocomplete="off" />
+          <div class="field-hint">
+            <span id="edit-title-count" class="count">0/80</span>
+            <span id="edit-title-error" class="inline-error" hidden></span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="edit-desc">描述</label>
+          <textarea id="edit-desc" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="edit-priority">优先级</label>
+            <select id="edit-priority"></select>
+          </div>
+          <div class="field">
+            <label for="edit-status">状态</label>
+            <select id="edit-status"></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">保存</button>
+          <button id="edit-cancel" type="button" class="btn btn-ghost">取消</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
