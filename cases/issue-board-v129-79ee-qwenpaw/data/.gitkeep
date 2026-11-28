@@ -1,0 +1,1 @@
+# 运行时数据目录：首次启动 server.py 会在此生成 issues.db（*.db 已被 .gitignore 忽略）。
