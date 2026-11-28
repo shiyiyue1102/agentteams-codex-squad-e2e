@@ -1,0 +1,9 @@
+# 运行时生成的 SQLite 数据库不入库
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Python 缓存
+__pycache__/
+*.pyc
