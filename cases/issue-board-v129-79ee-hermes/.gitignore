@@ -1,0 +1,7 @@
+# 运行时生成的 SQLite 数据不入库
+data/
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
