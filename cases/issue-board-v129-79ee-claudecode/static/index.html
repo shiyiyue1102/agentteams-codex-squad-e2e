@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事项管理</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1 class="app-title">事项管理</h1>
+
+    <div id="feedback" data-testid="feedback" class="feedback" hidden></div>
+
+    <section class="card">
+      <h2 id="form-heading" class="card-title">新增事项</h2>
+      <form id="item-form" data-testid="item-form" novalidate>
+        <div class="field">
+          <label for="title-input">标题 <span class="required">*</span></label>
+          <input id="title-input" data-testid="title-input" type="text"
+                 maxlength="80" placeholder="必填，最多 80 字" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="description-input">描述</label>
+          <textarea id="description-input" data-testid="description-input"
+                    rows="3" maxlength="2000"
+                    placeholder="可选，最多 2000 字"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="status-select">状态</label>
+            <select id="status-select" data-testid="status-select">
+              <option value="todo" selected>待办</option>
+              <option value="doing">进行中</option>
+              <option value="done">已完成</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="priority-select">优先级</label>
+            <select id="priority-select" data-testid="priority-select">
+              <option value="low">低</option>
+              <option value="medium" selected>中</option>
+              <option value="high">高</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="create-submit" data-testid="create-submit" type="submit">新增</button>
+          <button id="save-button" data-testid="save-button" type="button" hidden>保存</button>
+          <button id="cancel-button" data-testid="cancel-button" type="button" hidden>取消</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search-input" data-testid="search-input" type="search"
+               placeholder="按标题或描述搜索，回车触发" autocomplete="off">
+        <button id="search-submit" data-testid="search-submit" type="button">搜索</button>
+        <button id="search-reset" data-testid="search-reset" type="button">清空</button>
+        <select id="filter-status" data-testid="filter-status" aria-label="按状态筛选">
+          <option value="" selected>全部</option>
+          <option value="todo">待办</option>
+          <option value="doing">进行中</option>
+          <option value="done">已完成</option>
+        </select>
+      </div>
+
+      <div id="item-list" data-testid="item-list"></div>
+      <div id="empty-state" data-testid="empty-state" class="empty-state" hidden></div>
+
+      <div class="pagination">
+        <button id="prev-page" data-testid="prev-page" type="button">上一页</button>
+        <span id="page-indicator" data-testid="page-indicator"></span>
+        <button id="next-page" data-testid="next-page" type="button">下一页</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">本地事项管理应用 · Python 标准库 + SQLite · 无外部依赖</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
