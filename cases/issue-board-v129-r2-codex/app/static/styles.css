@@ -152,6 +152,14 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* 请求进行中查询控件同样禁用，给出与按钮一致的可见反馈（不改变盒尺寸，不影响溢出判定） */
+input[type="text"]:disabled,
+select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: var(--bg);
+}
+
 #submit-btn,
 #search-btn {
   background: var(--accent);

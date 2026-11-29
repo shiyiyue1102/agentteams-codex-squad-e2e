@@ -44,22 +44,35 @@ function clearMessage() {
   box.hidden = true;
 }
 
+/* busy 使用引用计数：新的列表请求会取消仍在飞的旧请求，
+   只有全部请求收尾后才恢复控件可用，避免旧请求提前解禁。 */
+var busyCount = 0;
+
 function setBusy(busy) {
-  state.busy = busy;
-  el('loading').hidden = !busy;
-  el('submit-btn').disabled = busy;
-  el('search-btn').disabled = busy;
-  el('prev-page').disabled = busy || state.page <= 1;
-  el('next-page').disabled = busy || state.page >= state.totalPages;
+  busyCount = Math.max(0, busyCount + (busy ? 1 : -1));
+  state.busy = busyCount > 0;
+  el('loading').hidden = !state.busy;
+  el('submit-btn').disabled = state.busy;
+  el('search-btn').disabled = state.busy;
+  /* 请求进行中同时禁用会改变查询条件的控件，
+     控件状态因此不会与在飞请求的条件背离（缺陷 D1 根因之一）。 */
+  el('search-input').disabled = state.busy;
+  el('status-filter').disabled = state.busy;
+  el('page-size').disabled = state.busy;
+  el('prev-page').disabled = state.busy || state.page <= 1;
+  el('next-page').disabled = state.busy || state.page >= state.totalPages;
 }
 
 /* ---------------- 接口调用 ---------------- */
 
-function apiRequest(method, path, body) {
+function apiRequest(method, path, body, requestOptions) {
   var options = { method: method, headers: { Accept: 'application/json' } };
   if (body !== undefined) {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
+  }
+  if (requestOptions && requestOptions.signal) {
+    options.signal = requestOptions.signal;
   }
   return fetch(path, options).then(function (response) {
     if (response.status === 204) {
@@ -76,7 +89,11 @@ function apiRequest(method, path, body) {
       }
       return { status: response.status, ok: response.ok, data: data };
     });
-  }, function () {
+  }, function (error) {
+    if (error && error.name === 'AbortError') {
+      /* 由发起方按“已被更新的请求取消”处理，不当作连接失败提示用户。 */
+      throw error;
+    }
     throw new Error('无法连接服务器，请确认服务已启动后刷新页面');
   });
 }
@@ -100,6 +117,56 @@ function listUrl() {
     parts.push('q=' + encodeURIComponent(state.q));
   }
   return API_PREFIX + '/items?' + parts.join('&');
+}
+
+/* ---------------- 列表请求竞态保护 ----------------
+   每次列表请求领取一个单调递增序号，并在发起前取消上一个在飞请求；
+   只有序号仍为最新的响应才会被渲染，过期响应（含被取消的）一律丢弃，
+   因此列表、#page-info 与可见控件的查询条件始终一致（缺陷 D1 根因之二）。 */
+
+var listRequestSeq = 0;
+var activeListController = null;
+var LIST_SUPERSEDED = { superseded: true };
+
+function releaseListController(controller) {
+  if (controller && activeListController === controller) {
+    activeListController = null;
+  }
+}
+
+function unwrapSuperseded(value) {
+  return value === LIST_SUPERSEDED ? null : value;
+}
+
+function requestList() {
+  listRequestSeq += 1;
+  var seq = listRequestSeq;
+  if (activeListController) {
+    activeListController.abort();
+    activeListController = null;
+  }
+  var controller = typeof AbortController === 'function' ? new AbortController() : null;
+  activeListController = controller;
+  var requestOptions = controller ? { signal: controller.signal } : undefined;
+
+  return apiRequest('GET', listUrl(), undefined, requestOptions).then(function (result) {
+    if (seq !== listRequestSeq) {
+      return LIST_SUPERSEDED;
+    }
+    releaseListController(controller);
+    if (!result.ok || !result.data || !Array.isArray(result.data.items)) {
+      throw new Error(serverMessage(result, '加载事项列表失败'));
+    }
+    renderList(result.data);
+    renderPagination(result.data);
+    return result.data;
+  }, function (error) {
+    if (seq !== listRequestSeq || (error && error.name === 'AbortError')) {
+      return LIST_SUPERSEDED;
+    }
+    releaseListController(controller);
+    throw error;
+  });
 }
 
 function run(task, doneMessage) {
@@ -219,14 +286,7 @@ function renderPagination(data) {
 
 function loadList() {
   return run(function () {
-    return apiRequest('GET', listUrl()).then(function (result) {
-      if (!result.ok || !result.data || !Array.isArray(result.data.items)) {
-        throw new Error(serverMessage(result, '加载事项列表失败'));
-      }
-      renderList(result.data);
-      renderPagination(result.data);
-      return result.data;
-    });
+    return requestList().then(unwrapSuperseded);
   });
 }
 
@@ -295,14 +355,7 @@ function submitForm(event) {
 
 /* run() 内部再调用 loadList() 会重复切换 busy 状态，这里直接请求并渲染。 */
 function loadListInside() {
-  return apiRequest('GET', listUrl()).then(function (result) {
-    if (!result.ok || !result.data || !Array.isArray(result.data.items)) {
-      throw new Error(serverMessage(result, '加载事项列表失败'));
-    }
-    renderList(result.data);
-    renderPagination(result.data);
-    return result.data;
-  });
+  return requestList().then(unwrapSuperseded);
 }
 
 /* ---------------- 删除二次确认 ---------------- */
@@ -343,10 +396,11 @@ function confirmDelete() {
 
 /* ---------------- 搜索 / 筛选 / 分页 ---------------- */
 
+/* 查询类操作不再因“正在加载”而丢弃用户改动：控件在请求期间已禁用，
+   万一仍有改动到达（例如已进入事件队列的 change），由 requestList()
+   取消旧请求并让最新条件生效，界面不会停留在过期结果上。 */
+
 function applySearch() {
-  if (state.busy) {
-    return;
-  }
   state.q = el('search-input').value.trim();
   state.page = 1;
   clearMessage();
@@ -354,9 +408,6 @@ function applySearch() {
 }
 
 function applyStatusFilter() {
-  if (state.busy) {
-    return;
-  }
   state.status = el('status-filter').value;
   state.page = 1;
   clearMessage();
@@ -364,9 +415,6 @@ function applyStatusFilter() {
 }
 
 function applyPageSize() {
-  if (state.busy) {
-    return;
-  }
   var parsed = parseInt(el('page-size').value, 10);
   state.pageSize = Number.isNaN(parsed) ? 10 : parsed;
   state.page = 1;
@@ -375,7 +423,7 @@ function applyPageSize() {
 }
 
 function gotoPage(page) {
-  if (state.busy || page < 1 || page > state.totalPages) {
+  if (page < 1 || page > state.totalPages) {
     return;
   }
   state.page = page;
