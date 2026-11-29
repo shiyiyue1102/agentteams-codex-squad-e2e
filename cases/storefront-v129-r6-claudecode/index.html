@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>拾光集市 · 首页</title>
+<style>
+  /* ========== 原创样式:暖米底色 + 墨青主色 + 柿橙点缀 ========== */
+  :root {
+    --ink: #214e4a;        /* 墨青 */
+    --ink-deep: #173a37;
+    --persimmon: #e8622c;  /* 柿橙 */
+    --paper: #faf6ef;      /* 暖米 */
+    --card: #ffffff;
+    --line: #e7dfd2;
+    --muted: #7c7365;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--paper);
+    color: #2d2a25;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- 头部:店名 + 购物车计数 ---------- */
+  header {
+    background: linear-gradient(135deg, var(--ink) 0%, var(--ink-deep) 100%);
+    color: #fdf9f1;
+    padding: 14px 0;
+  }
+  .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  .brand-logo {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: var(--persimmon); font-size: 18px; flex: none;
+  }
+  .brand-name { font-size: 20px; font-weight: 700; letter-spacing: 2px; white-space: nowrap; }
+  .brand-slogan { font-size: 12px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cart {
+    flex: none; display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+    padding: 6px 12px; border-radius: 999px; font-size: 14px; white-space: nowrap;
+  }
+  .cart-count {
+    display: inline-block; min-width: 22px; text-align: center;
+    background: var(--persimmon); color: #fff; font-weight: 700;
+    border-radius: 999px; padding: 0 6px; font-size: 13px;
+  }
+  .cart-count.bump { animation: bump .25s ease; }
+  @keyframes bump { 50% { transform: scale(1.35); } }
+
+  /* ---------- 搜索栏 ---------- */
+  .search-bar { display: flex; gap: 10px; padding: 16px 0 10px; }
+  .search-field { flex: 1 1 auto; min-width: 0; position: relative; }
+  .search-field input {
+    width: 100%; padding: 10px 14px; font-size: 15px;
+    border: 2px solid var(--ink); border-radius: var(--radius);
+    background: var(--card); color: inherit; outline: none;
+  }
+  .search-field input:focus { border-color: var(--persimmon); }
+  .btn-clear {
+    flex: none; padding: 10px 16px; font-size: 14px;
+    border: 2px solid var(--line); border-radius: var(--radius);
+    background: var(--card); color: var(--muted); cursor: pointer;
+  }
+  .btn-clear:hover { border-color: var(--persimmon); color: var(--persimmon); }
+
+  /* ---------- 分类入口 ---------- */
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 12px; }
+  .cat-chip {
+    padding: 6px 16px; font-size: 14px; cursor: pointer;
+    border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--muted);
+  }
+  .cat-chip:hover { border-color: var(--ink); color: var(--ink); }
+  .cat-chip.active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+
+  /* ---------- 促销区 ---------- */
+  .promo {
+    display: flex; align-items: center; gap: 12px;
+    background: linear-gradient(120deg, #ffe8d9 0%, #ffd6c2 60%, #ffc9b0 100%);
+    border: 1px solid #f5b99a; border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 16px;
+  }
+  .promo-badge {
+    flex: none; background: var(--persimmon); color: #fff;
+    font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 8px;
+    letter-spacing: 1px;
+  }
+  .promo-text { font-size: 14px; color: #7a3413; min-width: 0; }
+  .promo-text strong { color: var(--persimmon); }
+
+  /* ---------- 商品区 ---------- */
+  .section-title { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .result-note { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .grid {
+    display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+    padding-bottom: 32px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  }
+  .card-visual {
+    display: flex; align-items: center; justify-content: center;
+    height: 84px; border-radius: 10px; font-size: 44px;
+    background: #f3ede1;
+  }
+  .card-name { font-size: 14px; font-weight: 600; }
+  .card-cat { font-size: 12px; color: var(--muted); }
+  .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+  .card-price { font-size: 16px; font-weight: 700; color: var(--persimmon); white-space: nowrap; }
+  .btn-add {
+    padding: 6px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    background: var(--ink); color: #fff; border: none; border-radius: 8px;
+  }
+  .btn-add:hover { background: var(--persimmon); }
+  .btn-add:active { transform: scale(.96); }
+
+  /* ---------- 空状态 ---------- */
+  .empty {
+    display: none; text-align: center; padding: 40px 16px 56px; color: var(--muted);
+  }
+  .empty.show { display: block; }
+  .empty-icon { font-size: 44px; margin-bottom: 8px; }
+  .empty-text { font-size: 15px; }
+
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 24px; }
+
+  /* ---------- 375px 窄屏适配 ---------- */
+  @media (max-width: 480px) {
+    .brand-slogan { display: none; }
+    .brand-name { font-size: 18px; }
+    .search-bar { padding-top: 12px; }
+    .promo { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card { padding: 10px; }
+    .card-visual { height: 64px; font-size: 34px; }
+    .card-bottom { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .btn-add { width: 100%; padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-row">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🏮</span>
+      <span class="brand-name">拾光集市</span>
+      <span class="brand-slogan">把日子过成喜欢的样子</span>
+    </div>
+    <div class="cart" id="cart" aria-live="polite">🛒 购物车 <span class="cart-count" id="cart-count">0</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 搜索栏 + 清空筛选 -->
+  <div class="search-bar">
+    <div class="search-field">
+      <input type="search" id="search-input" placeholder="搜索商品,例如:台灯" aria-label="搜索商品">
+    </div>
+    <button type="button" class="btn-clear" id="clear-btn">清空筛选</button>
+  </div>
+
+  <!-- 分类入口 -->
+  <nav class="cats" id="cats" aria-label="商品分类"></nav>
+
+  <!-- 促销区 -->
+  <section class="promo" aria-label="促销活动">
+    <span class="promo-badge">限时特惠</span>
+    <p class="promo-text">本周促销:全场满 <strong>99 元减 10 元</strong>,新用户首单再享 9 折优惠,优惠可叠加使用。</p>
+  </section>
+
+  <!-- 商品区 -->
+  <h2 class="section-title">好物精选</h2>
+  <p class="result-note" id="result-note"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty-state">
+    <div class="empty-icon" aria-hidden="true">🔍</div>
+    <p class="empty-text">没有找到相关商品,换个关键词,或点击「清空筛选」看看全部好物。</p>
+  </div>
+</main>
+
+<footer>拾光集市 · 原创演示页面 · 纯前端单文件,离线可用</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* LOGIC-START:纯数据与纯筛选逻辑(无 DOM 依赖) */
+  var categories = [
+    { id: 'kitchen', label: '厨房好物' },
+    { id: 'desk',    label: '书桌文具' },
+    { id: 'home',    label: '居家生活' }
+  ];
+
+  var products = [
+    { id: 'p1', name: '手冲咖啡壶',   category: 'kitchen', price: 89,  visual: '☕' },
+    { id: 'p2', name: '青瓷茶杯',     category: 'kitchen', price: 45,  visual: '🍵' },
+    { id: 'p3', name: '竹制砧板',     category: 'kitchen', price: 69,  visual: '🪵' },
+    { id: 'p4', name: '黄铜书签',     category: 'desk',    price: 25,  visual: '🔖' },
+    { id: 'p5', name: '亚麻笔记本',   category: 'desk',    price: 32,  visual: '📓' },
+    { id: 'p6', name: 'LED 护眼台灯', category: 'desk',    price: 129, visual: '💡' },
+    { id: 'p7', name: '香薰蜡烛',     category: 'home',    price: 58,  visual: '🕯️' },
+    { id: 'p8', name: '棉麻抱枕',     category: 'home',    price: 49,  visual: '🛋️' }
+  ];
+
+  // 状态:纯内存态,不使用浏览器本地存储、不发起任何网络请求;渲染与状态解耦,重渲染不重置 cartCount
+  var state = { activeCategory: null, keyword: '', cartCount: 0 };
+
+  // 唯一筛选语义(AND 组合):分类 ∧ 关键词(名称子串、不区分大小写)
+  function applyFilters(list, activeCategory, keyword) {
+    var kw = String(keyword == null ? '' : keyword).trim().toLowerCase();
+    return list.filter(function (p) {
+      var catOk = (activeCategory == null) || p.category === activeCategory;
+      var kwOk = (kw === '') || p.name.toLowerCase().indexOf(kw) !== -1;
+      return catOk && kwOk;
+    });
+  }
+  /* LOGIC-END */
+
+  var els = {
+    grid: document.getElementById('grid'),
+    empty: document.getElementById('empty-state'),
+    cats: document.getElementById('cats'),
+    note: document.getElementById('result-note'),
+    input: document.getElementById('search-input'),
+    clearBtn: document.getElementById('clear-btn'),
+    cartCount: document.getElementById('cart-count')
+  };
+
+  function categoryLabel(id) {
+    for (var i = 0; i < categories.length; i++) {
+      if (categories[i].id === id) return categories[i].label;
+    }
+    return '';
+  }
+
+  function renderCats() {
+    els.cats.textContent = '';
+    var all = [{ id: null, label: '全部' }].concat(categories);
+    all.forEach(function (c) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'cat-chip' + (state.activeCategory === c.id ? ' active' : '');
+      chip.textContent = c.label;
+      if (c.id === null) chip.setAttribute('data-cat', 'all');
+      else chip.setAttribute('data-cat', c.id);
+      chip.addEventListener('click', function () {
+        state.activeCategory = (c.id === null) ? null : c.id;
+        renderCats();
+        renderGrid();
+      });
+      els.cats.appendChild(chip);
+    });
+  }
+
+  function renderGrid() {
+    var visible = applyFilters(products, state.activeCategory, state.keyword);
+    els.grid.textContent = '';
+    if (visible.length === 0) {
+      els.grid.style.display = 'none';
+      els.empty.classList.add('show');
+      els.note.textContent = '共 0 件商品';
+      return;
+    }
+    els.empty.classList.remove('show');
+    els.grid.style.display = '';
+    els.note.textContent = '共 ' + visible.length + ' 件商品';
+    visible.forEach(function (p) {
+      var card = document.createElement('article');
+      card.className = 'card';
+
+      var visual = document.createElement('div');
+      visual.className = 'card-visual';
+      visual.setAttribute('aria-hidden', 'true');
+      visual.textContent = p.visual;
+
+      var name = document.createElement('h3');
+      name.className = 'card-name';
+      name.textContent = p.name;
+
+      var cat = document.createElement('p');
+      cat.className = 'card-cat';
+      cat.textContent = categoryLabel(p.category);
+
+      var bottom = document.createElement('div');
+      bottom.className = 'card-bottom';
+
+      var price = document.createElement('span');
+      price.className = 'card-price';
+      price.textContent = '¥' + p.price;
+
+      var add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'btn-add';
+      add.textContent = '加入购物车';
+      add.setAttribute('data-id', p.id);
+      add.addEventListener('click', function () { addToCart(); });
+
+      bottom.appendChild(price);
+      bottom.appendChild(add);
+      card.appendChild(visual);
+      card.appendChild(name);
+      card.appendChild(cat);
+      card.appendChild(bottom);
+      els.grid.appendChild(card);
+    });
+  }
+
+  function renderCart() {
+    els.cartCount.textContent = String(state.cartCount);
+  }
+
+  function addToCart() {
+    state.cartCount += 1;      // 每次点击恰好 +1
+    renderCart();
+    els.cartCount.classList.remove('bump');
+    void els.cartCount.offsetWidth;   // 重启动画
+    els.cartCount.classList.add('bump');
+  }
+
+  // 搜索:input 事件实时过滤;空白/纯空格关键词 trim 后视为无关键词
+  els.input.addEventListener('input', function () {
+    state.keyword = els.input.value.trim();
+    renderGrid();
+  });
+
+  // 清空筛选:一键同时重置分类与关键词,恢复全部商品;不重置购物车计数
+  els.clearBtn.addEventListener('click', function () {
+    state.activeCategory = null;
+    state.keyword = '';
+    els.input.value = '';
+    renderCats();
+    renderGrid();
+  });
+
+  renderCats();
+  renderGrid();
+  renderCart();
+})();
+</script>
+</body>
+</html>
