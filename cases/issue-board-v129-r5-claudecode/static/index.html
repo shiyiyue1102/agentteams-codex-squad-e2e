@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事项管理</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>事项管理</h1>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+    <section class="card" aria-label="新增事项">
+      <h2>新增事项</h2>
+      <form id="create-form" class="item-form" novalidate>
+        <div class="field field-title">
+          <label for="new-title">标题</label>
+          <input id="new-title" name="title" type="text" maxlength="80"
+                 placeholder="要做什么？（必填，最长 80 字）" autocomplete="off">
+          <span class="counter" id="new-title-count">0 / 80</span>
+        </div>
+        <div class="field">
+          <label for="new-status">状态</label>
+          <select id="new-status" name="status">
+            <option value="todo" selected>待办</option>
+            <option value="in_progress">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="new-priority">优先级</label>
+          <select id="new-priority" name="priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">新增</button>
+      </form>
+    </section>
+
+    <section class="card" aria-label="事项列表">
+      <div class="toolbar">
+        <div class="search-box">
+          <label for="search-input" class="visually-hidden">关键词搜索</label>
+          <input id="search-input" type="search" placeholder="搜索标题关键词，回车确认">
+          <button id="search-btn" type="button" class="btn">搜索</button>
+          <button id="reset-btn" type="button" class="btn">重置</button>
+        </div>
+        <div class="filter-box">
+          <label for="status-filter">状态筛选</label>
+          <select id="status-filter">
+            <option value="" selected>全部</option>
+            <option value="todo">待办</option>
+            <option value="in_progress">进行中</option>
+            <option value="done">已完成</option>
+          </select>
+          <label for="priority-filter">优先级筛选</label>
+          <select id="priority-filter">
+            <option value="" selected>全部</option>
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="item-list" class="item-list"></ul>
+      <p id="empty-state" class="empty-state" hidden></p>
+
+      <nav class="pagination" aria-label="分页">
+        <button id="prev-btn" type="button" class="btn">上一页</button>
+        <span id="page-info">第 1 / 1 页，共 0 条</span>
+        <button id="next-btn" type="button" class="btn">下一页</button>
+      </nav>
+    </section>
+
+    <footer class="footer">
+      <p>后端：Python 标准库 HTTP 服务 + SQLite · 前端：原生 HTML / CSS / JS · 无外部依赖</p>
+    </footer>
+  </main>
+</body>
+</html>
