@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>拾光好物 - 发现生活之美</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#e86c3a;--primary-dark:#c4552a;--accent:#f5a623;--bg:#faf7f4;--card:#fff;--text:#333;--text-light:#777;--border:#e8e2dc;--radius:12px;--shadow:0 2px 12px rgba(0,0,0,.08)}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden;min-width:0}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+.header{background:linear-gradient(135deg,#fff5f0 0%,#fff 100%);border-bottom:1px solid var(--border);padding:12px 16px;position:sticky;top:0;z-index:100}
+.store-name{font-size:22px;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.store-name .logo{width:28px;height:28px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700}
+.search-row{display:flex;gap:8px}
+.search-input{flex:1;padding:10px 14px;border:2px solid var(--border);border-radius:24px;font-size:14px;outline:none;transition:border-color .2s}
+.search-input:focus{border-color:var(--primary)}
+.search-btn{padding:10px 20px;background:var(--primary);color:#fff;border:none;border-radius:24px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s}
+.search-btn:hover{background:var(--primary-dark)}
+
+/* Cart badge */
+.cart-badge{position:fixed;bottom:24px;right:24px;z-index:200;background:var(--primary);color:#fff;border-radius:50%;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 16px rgba(232,108,58,.35);cursor:pointer;transition:transform .15s}
+.cart-badge:hover{transform:scale(1.08)}
+.cart-badge .count{position:absolute;top:-4px;right:-4px;background:#ff3b30;color:#fff;font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* Promo banner */
+.promo{margin:16px;background:linear-gradient(135deg,#ff9a56 0%,#e86c3a 50%,#d44e2e 100%);border-radius:var(--radius);padding:20px 24px;color:#fff;position:relative;overflow:hidden}
+.promo h2{font-size:20px;margin-bottom:6px}
+.promo p{font-size:14px;opacity:.92}
+.promo .tag{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.22);padding:6px 14px;border-radius:16px;font-size:13px;font-weight:600}
+
+/* Categories */
+.section-title{font-size:17px;font-weight:600;padding:16px 16px 8px;color:var(--text)}
+.categories{display:flex;gap:10px;padding:8px 16px 12px;flex-wrap:wrap}
+.cat-btn{padding:8px 18px;border:2px solid var(--border);border-radius:20px;background:#fff;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.cat-btn:hover{border-color:var(--primary);color:var(--primary)}
+.cat-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* Filter bar */
+.filter-bar{display:flex;align-items:center;justify-content:space-between;padding:0 16px 8px}
+.filter-info{font-size:13px;color:var(--text-light)}
+.reset-btn{font-size:13px;color:var(--primary);background:none;border:none;cursor:pointer;font-weight:600}
+.reset-btn:hover{text-decoration:underline}
+
+/* Products grid */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:8px 16px 24px}
+.product-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+.product-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.product-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.product-info{padding:10px 12px}
+.product-name{font-size:14px;font-weight:600;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.product-desc{font-size:12px;color:var(--text-light);margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.product-price{font-size:16px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.product-price .unit{font-size:12px;font-weight:400}
+.add-btn{width:100%;padding:8px 0;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s}
+.add-btn:hover{background:var(--primary-dark)}
+.add-btn:active{transform:scale(.97)}
+
+/* Empty state */
+.empty{display:none;text-align:center;padding:48px 16px;color:var(--text-light)}
+.empty .icon{font-size:56px;margin-bottom:12px}
+.empty p{font-size:15px}
+
+/* Responsive */
+@media(max-width:480px){
+  .products{grid-template-columns:repeat(2,1fr);gap:10px}
+  .product-img{height:110px;font-size:42px}
+  .promo{margin:12px;padding:16px}
+  .promo h2{font-size:17px}
+  .promo .tag{display:none}
+  .header{padding:10px 12px}
+  .store-name{font-size:19px}
+  .cart-badge{bottom:16px;right:16px;width:46px;height:46px;font-size:20px}
+}
+@media(max-width:375px){
+  .products{grid-template-columns:1fr;gap:10px}
+  .product-img{height:160px;font-size:52px}
+  .search-btn{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="store-name">
+    <span class="logo">拾</span>
+    拾光好物
+  </div>
+  <div class="search-row">
+    <input class="search-input" id="searchInput" type="text" placeholder="搜索心仪好物…">
+    <button class="search-btn" id="searchBtn">搜索</button>
+  </div>
+</header>
+
+<!-- Promo -->
+<div class="promo">
+  <h2>🎉 初夏焕新季</h2>
+  <p>精选好物低至五折，满 99 包邮</p>
+  <span class="tag">限时特惠</span>
+</div>
+
+<!-- Categories -->
+<div class="section-title">分类入口</div>
+<div class="categories" id="categories"></div>
+
+<!-- Filter bar -->
+<div class="filter-bar">
+  <span class="filter-info" id="filterInfo">全部商品</span>
+  <button class="reset-btn" id="resetBtn" style="display:none">清空筛选</button>
+</div>
+
+<!-- Products -->
+<div class="products" id="products"></div>
+
+<!-- Empty state -->
+<div class="empty" id="empty">
+  <div class="icon">🔍</div>
+  <p>没有找到匹配的商品<br><small>试试其他关键词或清空筛选</small></p>
+</div>
+
+<!-- Cart badge -->
+<div class="cart-badge" id="cartBadge" title="购物车">
+  🛒
+  <span class="count" id="cartCount" style="display:none">0</span>
+</div>
+
+<script>
+// Data
+const categories = [
+  { id: "all", name: "全部" },
+  { id: "digital", name: "数码配件" },
+  { id: "home", name: "家居生活" },
+  { id: "food", name: "美食茶点" },
+  { id: "stationery", name: "文创文具" }
+];
+
+const products = [
+  { id: 1, name: "复古机械键盘", category: "digital", price: 299, desc: "青轴手感，复古打字机造型", color: "#ffe0b2", emoji: "⌨️" },
+  { id: 2, name: "无线充电底座", category: "digital", price: 89, desc: "15W 快充，兼容多设备", color: "#c8e6c9", emoji: "🔌" },
+  { id: 3, name: "手工陶瓷马克杯", category: "home", price: 68, desc: "匠人手作，每只纹理独一无二", color: "#b3e5fc", emoji: "☕" },
+  { id: 4, name: "亚麻沙发抱枕", category: "home", price: 45, desc: "天然亚麻，舒适透气", color: "#f8bbd0", emoji: "🛋️" },
+  { id: 5, name: "西湖龙井 50g", category: "food", price: 128, desc: "明前特级，清香甘醇", color: "#dcedc8", emoji: "🍵" },
+  { id: 6, name: "手作焦糖饼干", category: "food", price: 36, desc: "黄油焦糖，酥脆不腻", color: "#ffe0b2", emoji: "🍪" },
+  { id: 7, name: "和纸胶带套装", category: "stationery", price: 29, desc: "10 卷装，手帐必备", color: "#e1bee7", emoji: "🎨" },
+  { id: 8, name: "黄铜书签 · 银杏叶", category: "stationery", price: 38, desc: "精工蚀刻，文艺范十足", color: "#fff9c4", emoji: "📖" },
+  { id: 9, name: "蓝牙便携音箱", category: "digital", price: 199, desc: "12h 续航，IPX5 防水", color: "#b2dfdb", emoji: "🔊" },
+  { id: 10, name: "竹编收纳筐", category: "home", price: 55, desc: "天然竹材，手工编织", color: "#d7ccc8", emoji: "🧺" }
+];
+
+// State
+let activeCategory = "all";
+let searchQuery = "";
+let cartCount = 0;
+
+// DOM
+const categoriesEl = document.getElementById("categories");
+const productsEl = document.getElementById("products");
+const emptyEl = document.getElementById("empty");
+const filterInfoEl = document.getElementById("filterInfo");
+const resetBtn = document.getElementById("resetBtn");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+const cartCountEl = document.getElementById("cartCount");
+const cartBadge = document.getElementById("cartBadge");
+
+// Render categories
+function renderCategories() {
+  categoriesEl.innerHTML = "";
+  categories.forEach(function(cat) {
+    var btn = document.createElement("button");
+    btn.className = "cat-btn" + (activeCategory === cat.id ? " active" : "");
+    btn.textContent = cat.name;
+    btn.onclick = function() { setActiveCategory(cat.id); };
+    categoriesEl.appendChild(btn);
+  });
+}
+
+function setActiveCategory(id) {
+  activeCategory = id;
+  renderCategories();
+  renderProducts();
+}
+
+// Filter
+function getFiltered() {
+  return products.filter(function(p) {
+    var catMatch = activeCategory === "all" || p.category === activeCategory;
+    var q = searchQuery.trim().toLowerCase();
+    var searchMatch = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1;
+    return catMatch && searchMatch;
+  });
+}
+
+function updateFilterInfo() {
+  var filtered = getFiltered();
+  var hasFilter = activeCategory !== "all" || searchQuery.trim();
+  if (activeCategory !== "all" && searchQuery.trim()) {
+    var catName = categories.find(function(c) { return c.id === activeCategory; }).name;
+    filterInfoEl.textContent = '"' + catName + '" 中搜索 "' + searchQuery.trim() + '"，共 ' + filtered.length + ' 件';
+  } else if (activeCategory !== "all") {
+    filterInfoEl.textContent = categories.find(function(c) { return c.id === activeCategory; }).name + "，共 " + filtered.length + " 件";
+  } else if (searchQuery.trim()) {
+    filterInfoEl.textContent = '搜索 "' + searchQuery.trim() + '"，共 ' + filtered.length + " 件";
+  } else {
+    filterInfoEl.textContent = "全部商品";
+  }
+  resetBtn.style.display = hasFilter ? "inline" : "none";
+}
+
+// Render products
+function renderProducts() {
+  var filtered = getFiltered();
+  updateFilterInfo();
+  productsEl.innerHTML = "";
+  if (filtered.length === 0) {
+    productsEl.style.display = "none";
+    emptyEl.style.display = "block";
+    return;
+  }
+  productsEl.style.display = "grid";
+  emptyEl.style.display = "none";
+  filtered.forEach(function(p) {
+    var card = document.createElement("div");
+    card.className = "product-card";
+    card.innerHTML =
+      '<div class="product-img" style="background:' + p.color + '">' + p.emoji + '</div>' +
+      '<div class="product-info">' +
+        '<div class="product-name">' + p.name + '</div>' +
+        '<div class="product-desc">' + p.desc + '</div>' +
+        '<div class="product-price"><span class="unit">¥</span>' + p.price + '</div>' +
+        '<button class="add-btn" data-id="' + p.id + '">加入购物车</button>' +
+      '</div>';
+    productsEl.appendChild(card);
+  });
+}
+
+// Cart
+function updateCart() {
+  cartCountEl.textContent = cartCount;
+  cartCountEl.style.display = cartCount > 0 ? "flex" : "none";
+}
+
+productsEl.addEventListener("click", function(e) {
+  if (e.target.classList.contains("add-btn")) {
+    cartCount++;
+    updateCart();
+    e.target.textContent = "已添加 ✓";
+    e.target.style.background = "#4caf50";
+    var btn = e.target;
+    setTimeout(function() {
+      btn.textContent = "加入购物车";
+      btn.style.background = "";
+    }, 1200);
+  }
+});
+
+// Search
+function doSearch() {
+  searchQuery = searchInput.value;
+  renderProducts();
+}
+searchBtn.onclick = doSearch;
+searchInput.onkeydown = function(e) { if (e.key === "Enter") doSearch(); };
+
+// Reset
+resetBtn.onclick = function() {
+  activeCategory = "all";
+  searchQuery = "";
+  searchInput.value = "";
+  renderCategories();
+  renderProducts();
+};
+
+// Init
+renderCategories();
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
