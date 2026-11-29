@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="本地运行的事项管理应用：零外部依赖，Python 标准库 + SQLite">
+<link rel="icon" href="data:,">
+<title>事项管理 · 本地事项板</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <h1>事项管理</h1>
+    <p class="subtitle">本地运行 · Python 标准库 HTTP 服务 + SQLite · 零外部依赖</p>
+  </header>
+
+  <section class="card" aria-labelledby="form-heading">
+    <h2 id="form-heading">新增事项</h2>
+    <form id="item-form" data-mode="create" novalidate>
+      <div class="field">
+        <label for="item-title">标题</label>
+        <input id="item-title" name="title" type="text" maxlength="80" required
+               autocomplete="off" placeholder="例如：买牛奶（必填，最多 80 个字符）">
+        <span class="hint">必填；两端空白会被自动去除，最长 80 个字符</span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="item-status">状态</label>
+          <select id="item-status" name="status">
+            <option value="todo" selected>待办</option>
+            <option value="doing">进行中</option>
+            <option value="done">完成</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="item-priority">优先级</label>
+          <select id="item-priority" name="priority">
+            <option value="low">低</option>
+            <option value="medium" selected>中</option>
+            <option value="high">高</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="submit-btn" type="submit">新增事项</button>
+        <button id="cancel-edit-btn" type="button" hidden>取消编辑</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="list-heading">
+    <h2 id="list-heading">事项列表</h2>
+
+    <div class="toolbar">
+      <div class="toolbar-field grow">
+        <label for="search-input">关键词</label>
+        <input id="search-input" type="text" autocomplete="off" placeholder="按标题搜索，回车即搜索">
+      </div>
+      <div class="toolbar-field action">
+        <span class="visually-hidden">搜索操作</span>
+        <button id="search-btn" type="button">搜索</button>
+      </div>
+      <div class="toolbar-field">
+        <label for="status-filter">状态筛选</label>
+        <select id="status-filter">
+          <option value="all" selected>全部</option>
+          <option value="todo">待办</option>
+          <option value="doing">进行中</option>
+          <option value="done">完成</option>
+        </select>
+      </div>
+      <div class="toolbar-field">
+        <label for="page-size">每页条数</label>
+        <select id="page-size">
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loading" class="loading">加载中…</div>
+    <div id="message" aria-live="polite" hidden></div>
+
+    <ul id="item-list" class="item-list"></ul>
+
+    <div id="empty-state" data-empty-kind="none" hidden>
+      <p class="empty-title" id="empty-text">暂无事项，添加第一条吧</p>
+      <p class="empty-hint">在上方填写标题即可新增第一条事项。</p>
+    </div>
+
+    <div id="pagination" class="pagination">
+      <button id="prev-page" type="button">上一页</button>
+      <span id="page-info">第 1 / 1 页，共 0 条</span>
+      <button id="next-page" type="button">下一页</button>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <p>接口前缀 <code>/api/v1</code> · 数据保存在 SQLite 文件（启动参数 <code>--db</code>）· 重启后数据保持</p>
+  </footer>
+</div>
+
+<div id="confirm-dialog" class="dialog-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="confirm-heading" hidden>
+  <div class="dialog">
+    <h2 id="confirm-heading">删除确认</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button id="cancel-delete-btn" type="button">取消</button>
+      <button id="confirm-delete-btn" type="button" class="danger">确认删除</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
