@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>优品集市 - 精选好物，品质之选</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #f5f5f5; color: #333; min-width: 0; max-width: 100%; overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+  padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.header-top {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.logo { font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: 1px; }
+.logo span { font-size: 0.75rem; display: block; font-weight: 400; opacity: 0.9; }
+.cart-btn {
+  background: rgba(255,255,255,0.25); border: none; color: #fff; border-radius: 20px;
+  padding: 6px 14px; font-size: 0.95rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: background 0.2s;
+}
+.cart-btn:hover { background: rgba(255,255,255,0.4); }
+.cart-icon { font-size: 1.2rem; }
+.cart-count {
+  background: #e53e3e; color: #fff; border-radius: 50%; min-width: 20px; height: 20px;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;
+}
+
+/* ===== Search ===== */
+.search-bar {
+  display: flex; gap: 8px; width: 100%;
+}
+.search-bar input {
+  flex: 1; border: none; border-radius: 20px; padding: 8px 16px; font-size: 0.95rem;
+  outline: none; background: rgba(255,255,255,0.95); color: #333;
+}
+.search-bar input::placeholder { color: #999; }
+.search-bar button {
+  background: #fff; border: none; border-radius: 20px; padding: 8px 16px;
+  font-size: 0.95rem; cursor: pointer; font-weight: 600; color: #ff6b35;
+  transition: background 0.2s;
+}
+.search-bar button:hover { background: #ffe8d6; }
+
+/* ===== Promo Banner ===== */
+.promo-banner {
+  margin: 16px; padding: 18px 20px; border-radius: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 10px;
+}
+.promo-text h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+.promo-text p { font-size: 0.85rem; opacity: 0.9; }
+.promo-badge {
+  background: rgba(255,255,255,0.25); padding: 6px 14px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+}
+
+/* ===== Categories ===== */
+.categories {
+  display: flex; gap: 10px; padding: 0 16px; margin-bottom: 16px; flex-wrap: wrap;
+}
+.cat-btn {
+  border: 2px solid #ddd; background: #fff; border-radius: 20px; padding: 6px 16px;
+  font-size: 0.9rem; cursor: pointer; transition: all 0.2s; color: #555;
+}
+.cat-btn:hover { border-color: #ff6b35; color: #ff6b35; }
+.cat-btn.active { background: #ff6b35; color: #fff; border-color: #ff6b35; }
+
+/* ===== Filter Controls ===== */
+.filter-controls {
+  display: flex; gap: 8px; padding: 0 16px; margin-bottom: 12px; align-items: center;
+}
+.clear-btn {
+  background: #f0f0f0; border: none; border-radius: 12px; padding: 4px 12px;
+  font-size: 0.8rem; cursor: pointer; color: #666; transition: all 0.2s;
+}
+.clear-btn:hover { background: #e0e0e0; }
+.filter-status { font-size: 0.8rem; color: #888; }
+
+/* ===== Product Grid ===== */
+.product-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; padding: 0 16px 24px;
+}
+.product-card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08); transition: transform 0.2s, box-shadow 0.2s;
+  display: flex; flex-direction: column;
+}
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+.product-img {
+  width: 100%; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; position: relative;
+}
+.product-img .tag {
+  position: absolute; top: 8px; left: 8px; background: #e53e3e; color: #fff;
+  font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+}
+.product-info { padding: 12px; flex: 1; display: flex; flex-direction: column; }
+.product-name { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; color: #333; }
+.product-desc { font-size: 0.8rem; color: #888; margin-bottom: 8px; flex: 1; }
+.product-bottom { display: flex; align-items: center; justify-content: space-between; }
+.product-price { color: #e53e3e; font-size: 1.1rem; font-weight: 700; }
+.product-price .unit { font-size: 0.75rem; font-weight: 400; }
+.add-cart-btn {
+  background: #ff6b35; color: #fff; border: none; border-radius: 16px;
+  padding: 6px 12px; font-size: 0.8rem; cursor: pointer; font-weight: 600;
+  transition: background 0.2s;
+}
+.add-cart-btn:hover { background: #e55a2b; }
+.add-cart-btn:active { transform: scale(0.95); }
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center; padding: 48px 20px; color: #999; display: none;
+}
+.empty-state .icon { font-size: 4rem; margin-bottom: 12px; }
+.empty-state p { font-size: 1rem; }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center; padding: 16px; font-size: 0.75rem; color: #aaa; border-top: 1px solid #eee;
+  margin-top: 8px;
+}
+
+/* ===== Responsive: 375px narrow ===== */
+@media (max-width: 480px) {
+  .header { padding: 10px 12px; }
+  .logo { font-size: 1.25rem; }
+  .logo span { font-size: 0.65rem; }
+  .promo-banner { margin: 12px; padding: 14px 16px; }
+  .promo-text h2 { font-size: 1rem; }
+  .categories { padding: 0 12px; gap: 6px; }
+  .cat-btn { padding: 5px 12px; font-size: 0.8rem; }
+  .filter-controls { padding: 0 12px; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px 20px; }
+  .product-img { aspect-ratio: 3 / 2; font-size: 2.2rem; }
+  .product-info { padding: 8px; }
+  .product-name { font-size: 0.82rem; }
+  .product-desc { font-size: 0.72rem; }
+  .product-price { font-size: 0.95rem; }
+  .add-cart-btn { padding: 5px 10px; font-size: 0.75rem; }
+}
+
+@media (max-width: 375px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 8px 16px; }
+  .product-info { padding: 6px; }
+  .product-name { font-size: 0.78rem; }
+  .product-desc { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-top">
+    <div class="logo">优品集市<span>精选好物 · 品质之选</span></div>
+    <button class="cart-btn" aria-label="购物车">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="搜索商品名称或描述…" aria-label="搜索商品">
+    <button id="searchBtn">搜索</button>
+  </div>
+</header>
+
+<!-- Promo Banner -->
+<section class="promo-banner">
+  <div class="promo-text">
+    <h2>🔥 限时特惠</h2>
+    <p>全场满 199 包邮 · 新人首单立减 20</p>
+  </div>
+  <div class="promo-badge">倒计时 23:59:59</div>
+</section>
+
+<!-- Categories -->
+<nav class="categories" id="categoryNav">
+  <button class="cat-btn active" data-cat="all">全部</button>
+  <button class="cat-btn" data-cat="digital">数码电子</button>
+  <button class="cat-btn" data-cat="home">家居生活</button>
+  <button class="cat-btn" data-cat="clothing">服饰鞋包</button>
+  <button class="cat-btn" data-cat="food">食品生鲜</button>
+</nav>
+
+<!-- Filter Controls -->
+<div class="filter-controls">
+  <button class="clear-btn" id="clearFilter">✕ 清空筛选</button>
+  <span class="filter-status" id="filterStatus">显示全部商品</span>
+</div>
+
+<!-- Product Grid -->
+<main class="product-grid" id="productGrid"></main>
+
+<!-- Empty State -->
+<div class="empty-state" id="emptyState">
+  <div class="icon">🔍</div>
+  <p>未找到相关商品，请更换关键词或分类试试</p>
+</div>
+
+<!-- Footer -->
+<footer class="footer">© 2026 优品集市 · 品质生活从这里开始</footer>
+
+<script>
+(function () {
+  // ---- Product Data ----
+  var products = [
+    { id: 1, name: '智能降噪耳机 Pro', desc: '40dB 主动降噪，30 小时续航', price: 299, cat: 'digital', emoji: '🎧', tag: '热卖' },
+    { id: 2, name: '无线充电板', desc: '15W 快充，兼容多设备', price: 89, cat: 'digital', emoji: '🔋', tag: '' },
+    { id: 3, name: '机械键盘 RGB', desc: '热插拔轴体，全键无冲', price: 359, cat: 'digital', emoji: '⌨️', tag: '新品' },
+    { id: 4, name: '北欧风台灯', desc: '三档调光，护眼光源', price: 129, cat: 'home', emoji: '💡', tag: '' },
+    { id: 5, name: '纯棉四件套', desc: '60 支长绒棉，亲肤透气', price: 399, cat: 'home', emoji: '🛏️', tag: '特惠' },
+    { id: 6, name: '运动休闲跑鞋', desc: '飞织鞋面，轻弹缓震', price: 259, cat: 'clothing', emoji: '👟', tag: '热卖' },
+    { id: 7, name: '有机绿茶礼盒', desc: '明前龙井，200g 精装', price: 168, cat: 'food', emoji: '🍵', tag: '' },
+    { id: 8, name: '坚果混合装', desc: '每日坚果，30 日装', price: 99, cat: 'food', emoji: '🥜', tag: '新品' },
+    { id: 9, name: '智能保温杯', desc: '温度显示，316 不锈钢', price: 79, cat: 'home', emoji: '🥤', tag: '' },
+    { id: 10, name: '轻薄双肩背包', desc: '防水面料，15.6 寸电脑仓', price: 189, cat: 'clothing', emoji: '🎒', tag: '' }
+  ];
+
+  var cartCount = 0;
+  var activeCategory = 'all';
+  var searchQuery = '';
+
+  // ---- DOM ----
+  var grid = document.getElementById('productGrid');
+  var emptyState = document.getElementById('emptyState');
+  var cartCountEl = document.getElementById('cartCount');
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var clearBtn = document.getElementById('clearFilter');
+  var filterStatus = document.getElementById('filterStatus');
+  var categoryNav = document.getElementById('categoryNav');
+
+  // ---- Render ----
+  function getFiltered() {
+    return products.filter(function (p) {
+      var catOk = activeCategory === 'all' || p.cat === activeCategory;
+      var q = searchQuery.toLowerCase();
+      var searchOk = !q || p.name.toLowerCase().indexOf(q) > -1 || p.desc.toLowerCase().indexOf(q) > -1;
+      return catOk && searchOk;
+    });
+  }
+
+  function render() {
+    var list = getFiltered();
+    grid.innerHTML = '';
+    emptyState.style.display = list.length ? 'none' : 'block';
+    grid.style.display = list.length ? '' : 'none';
+
+    var bgColors = ['#f0f4ff','#fff3e0','#e8f5e9','#fce4ec','#e3f2fd','#f3e5f5','#fff8e1','#e0f7fa','#fbe9e7','#f1f8e9'];
+    list.forEach(function (p, i) {
+      var card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML =
+        '<div class="product-img" style="background:' + bgColors[i % bgColors.length] + '">' +
+          (p.tag ? '<span class="tag">' + p.tag + '</span>' : '') +
+          '<span>' + p.emoji + '</span></div>' +
+        '<div class="product-info">' +
+          '<div class="product-name">' + p.name + '</div>' +
+          '<div class="product-desc">' + p.desc + '</div>' +
+          '<div class="product-bottom">' +
+            '<span class="product-price"><span class="unit">¥</span>' + p.price + '</span>' +
+            '<button class="add-cart-btn" data-id="' + p.id + '">加入购物车</button>' +
+          '</div></div>';
+      grid.appendChild(card);
+    });
+
+    var parts = [];
+    if (activeCategory !== 'all') {
+      var catNames = { digital: '数码电子', home: '家居生活', clothing: '服饰鞋包', food: '食品生鲜' };
+      parts.push(catNames[activeCategory]);
+    }
+    if (searchQuery) parts.push('搜索"' + searchQuery + '"');
+    filterStatus.textContent = parts.length ? parts.join(' + ') + ' · 共 ' + list.length + ' 件' : '显示全部商品（' + list.length + ' 件）';
+  }
+
+  // ---- Category Click ----
+  categoryNav.addEventListener('click', function (e) {
+    var btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    categoryNav.querySelectorAll('.cat-btn').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    activeCategory = btn.getAttribute('data-cat');
+    render();
+  });
+
+  // ---- Search ----
+  function doSearch() {
+    searchQuery = searchInput.value.trim();
+    render();
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') doSearch(); });
+
+  // ---- Clear Filter ----
+  clearBtn.addEventListener('click', function () {
+    activeCategory = 'all';
+    searchQuery = '';
+    searchInput.value = '';
+    categoryNav.querySelectorAll('.cat-btn').forEach(function (b) { b.classList.remove('active'); });
+    categoryNav.querySelector('[data-cat="all"]').classList.add('active');
+    render();
+  });
+
+  // ---- Add to Cart ----
+  grid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.add-cart-btn');
+    if (!btn) return;
+    cartCount++;
+    cartCountEl.textContent = cartCount;
+    cartCountEl.style.transform = 'scale(1.3)';
+    setTimeout(function () { cartCountEl.style.transform = 'scale(1)'; }, 150);
+  });
+
+  // ---- Initial Render ----
+  render();
+})();
+</script>
+</body>
+</html>
