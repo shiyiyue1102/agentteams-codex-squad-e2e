@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="柚米集市 —— 单文件离线中文电商首页演示">
+<title>柚米集市 · 首页</title>
+<style>
+/* ========== 柚米集市 · 原创视觉样式(全部内联,无任何外部资源) ========== */
+:root{
+  --bg:#fbf7ef;
+  --ink:#2c2a26;
+  --ink-soft:#7a7266;
+  --green:#1f6b45;
+  --green-deep:#154d31;
+  --citrus:#ff9f1c;
+  --card:#ffffff;
+  --line:#ece5d8;
+  --danger:#d64545;
+  --radius:14px;
+  --shadow:0 6px 18px rgba(60,45,20,.08);
+}
+[hidden]{display:none !important}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.5;
+  overflow-wrap:break-word;
+}
+button{font-family:inherit}
+
+/* ---------- 顶部:品牌 + 搜索栏 + 购物车计数(sticky 固定可见) ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(120deg,var(--green-deep),var(--green));
+  color:#fff;box-shadow:var(--shadow);
+}
+.header-inner{
+  max-width:1120px;margin:0 auto;padding:12px 16px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.brand-text strong{font-size:20px;letter-spacing:2px;white-space:nowrap}
+.brand-text small{font-size:11px;opacity:.75;white-space:nowrap}
+.search-box{
+  flex:1 1 320px;display:flex;align-items:center;gap:8px;min-width:0;
+  background:#fff;border-radius:999px;padding:5px 5px 5px 14px;
+}
+.search-icon{flex:none;width:18px;height:18px}
+.search-input{
+  flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;
+  font-size:14px;color:var(--ink);padding:4px 0;
+}
+.search-input::placeholder{color:#b3aa99}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button{-webkit-appearance:none;appearance:none}
+.search-clear{
+  flex:none;width:24px;height:24px;border:0;border-radius:50%;cursor:pointer;
+  background:#f1ece1;color:#7a7266;font-size:15px;line-height:1;
+}
+.search-clear:hover{background:#e6dfcf}
+.search-btn{
+  flex:none;border:0;cursor:pointer;background:var(--citrus);color:#3d2800;
+  font-weight:600;font-size:14px;padding:8px 18px;border-radius:999px;
+}
+.search-btn:hover{filter:brightness(1.06)}
+.cart{
+  flex:none;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.14);padding:8px 14px;border-radius:999px;font-size:14px;
+}
+.cart-icon{width:20px;height:20px;flex:none}
+.cart-count{
+  min-width:22px;height:22px;padding:0 6px;border-radius:999px;
+  background:var(--citrus);color:#3d2800;font-weight:700;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.cart-count.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* ---------- 分类入口 ---------- */
+.cat-nav{
+  max-width:1120px;margin:0 auto;padding:0 16px 12px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.cat-pill{
+  border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;
+  padding:6px 16px;border-radius:999px;font-size:13px;cursor:pointer;
+}
+.cat-pill:hover{background:rgba(255,255,255,.12)}
+.cat-pill.active{background:var(--citrus);border-color:var(--citrus);color:#3d2800;font-weight:600}
+
+/* ---------- 主体 ---------- */
+.main{max-width:1120px;margin:0 auto;padding:20px 16px 40px}
+
+/* 促销区 */
+.promo{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:22px}
+.promo-hero{
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255,209,102,.55) 0%, rgba(255,209,102,0) 42%),
+    linear-gradient(120deg,#2f8a5b,#1f6b45);
+  border-radius:var(--radius);color:#fff;box-shadow:var(--shadow);
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+.promo-tag{
+  align-self:flex-start;background:rgba(255,255,255,.18);
+  border-radius:999px;padding:2px 12px;font-size:12px;letter-spacing:1px;
+}
+.promo-hero h1{font-size:clamp(20px,3.2vw,30px);line-height:1.3}
+.promo-hero h1 em{font-style:normal;color:#ffd166}
+.promo-sub{font-size:13px;opacity:.85}
+.promo-cards{list-style:none;display:grid;gap:10px;grid-template-columns:1fr}
+.promo-cards li{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);min-width:0;
+}
+.promo-cards .promo-emoji{font-size:22px;flex:none}
+.promo-cards strong{display:block;font-size:14px}
+.promo-cards small{color:var(--ink-soft);font-size:12px}
+
+/* 商品目录 */
+.catalog-bar{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.catalog-bar h2{font-size:20px}
+.result-count{color:var(--ink-soft);font-size:13px}
+.reset-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:5px 14px;font-size:13px;cursor:pointer;
+}
+.reset-btn:hover{color:var(--green);border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);
+  transition:transform .15s ease;min-width:0;
+}
+.card:hover{transform:translateY(-3px)}
+.card-media{aspect-ratio:4 / 3;display:flex;align-items:center;justify-content:center}
+.card-media span{font-size:clamp(44px,6vw,58px)}
+.card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
+.card-name{font-size:15px;line-height:1.35}
+.card-desc{font-size:12px;color:var(--ink-soft);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.card-price{color:var(--danger);font-weight:700;font-size:18px}
+.card-price small{font-size:12px;margin-right:1px}
+.add-cart{
+  border:0;cursor:pointer;background:var(--green);color:#fff;
+  font-size:13px;padding:8px 12px;border-radius:999px;white-space:nowrap;
+}
+.add-cart:hover{background:var(--green-deep)}
+.add-cart.added{background:var(--citrus);color:#3d2800}
+
+/* 商品图色调(CSS 绘制,无外部图片) */
+.t1{background:linear-gradient(135deg,#e9f7d7,#cfeeb0)}
+.t2{background:linear-gradient(135deg,#ffeccd,#ffd79a)}
+.t3{background:linear-gradient(135deg,#ffe3de,#ffc4bb)}
+.t4{background:linear-gradient(135deg,#f6efdd,#e8d9b5)}
+.t5{background:linear-gradient(135deg,#fdeecd,#f3d9a0)}
+.t6{background:linear-gradient(135deg,#ece4f6,#d5c7ea)}
+.t7{background:linear-gradient(135deg,#e0f2e6,#c2e3cd)}
+.t8{background:linear-gradient(135deg,#fbe8d3,#f0d0aa)}
+.t9{background:linear-gradient(135deg,#e8e2d8,#cfc4b2)}
+.t10{background:linear-gradient(135deg,#dff1f7,#bcdfeb)}
+.t11{background:linear-gradient(135deg,#e6f4f1,#c8e6df)}
+
+/* 空状态 */
+.empty{
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+  padding:44px 20px;text-align:center;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.empty-icon{font-size:44px}
+.empty-title{font-size:16px;font-weight:600}
+.empty-desc{font-size:13px;color:var(--ink-soft);max-width:320px}
+.empty-reset{
+  margin-top:8px;border:0;cursor:pointer;background:var(--citrus);color:#3d2800;
+  font-weight:600;font-size:14px;padding:9px 22px;border-radius:999px;
+}
+.empty-reset:hover{filter:brightness(1.06)}
+
+.site-footer{
+  border-top:1px solid var(--line);padding:18px 16px;text-align:center;
+  color:var(--ink-soft);font-size:12px;
+}
+
+/* ---------- 响应式:窄屏(含 375px)单列头部 + 双列商品,无横向滚动 ---------- */
+@media (max-width: 900px){
+  .promo{grid-template-columns:1fr}
+  .promo-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 680px){
+  .header-inner{padding:10px 12px;gap:10px}
+  .brand{flex:1 1 auto}
+  .search-box{flex:1 1 100%;order:3}
+  .cat-nav{padding:0 12px 10px;gap:6px}
+  .cat-pill{padding:5px 12px;font-size:12px}
+  .main{padding:16px 12px 32px}
+  .promo-cards{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card-body{padding:10px 10px 12px}
+  .card-name{font-size:14px}
+  .card-foot{flex-direction:column;align-items:stretch;gap:6px}
+  .card-price{text-align:center}
+  .add-cart{width:100%}
+  .reset-btn{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="柚米集市 首页">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true" focusable="false">
+          <circle cx="20" cy="23" r="14" fill="#ffd166" stroke="#e8a800" stroke-width="2"></circle>
+          <path d="M20 9c0-4 3-7 7-7 0 4-3 7-7 7z" fill="#3a9d5d"></path>
+          <path d="M20 11v24M8 23h24M11.5 14.5l17 17M28.5 14.5l-17 17" stroke="#f4b942" stroke-width="1.5" opacity=".65"></path>
+        </svg>
+        <span class="brand-text">
+          <strong>柚米集市</strong>
+          <small>新鲜好物 · 每日直达</small>
+        </span>
+      </a>
+
+      <form class="search-box" id="search-form" role="search">
+        <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <circle cx="9" cy="9" r="6" fill="none" stroke="#9a917f" stroke-width="2"></circle>
+          <line x1="13.5" y1="13.5" x2="18" y2="18" stroke="#9a917f" stroke-width="2" stroke-linecap="round"></line>
+        </svg>
+        <input class="search-input" id="search-input" type="search"
+               placeholder="搜索商品,例如:青提、cold brew"
+               aria-label="搜索商品关键词" autocomplete="off">
+        <button type="button" class="search-clear" id="search-clear" aria-label="清空搜索词" hidden>&times;</button>
+        <button type="submit" class="search-btn">搜索</button>
+      </form>
+
+      <div class="cart" id="cart" aria-live="polite" aria-label="购物车">
+        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 4h2l2.4 10.4a1.6 1.6 0 0 0 1.6 1.2h7.7a1.6 1.6 0 0 0 1.6-1.2L20 7H6"
+                fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="10" cy="20" r="1.6" fill="#ffffff"></circle>
+          <circle cx="17" cy="20" r="1.6" fill="#ffffff"></circle>
+        </svg>
+        <span>购物车</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+    </div>
+
+    <nav class="cat-nav" id="cat-nav" aria-label="商品分类"></nav>
+  </header>
+
+  <main class="main">
+
+    <section class="promo" aria-label="促销活动">
+      <div class="promo-hero">
+        <p class="promo-tag">本周市集</p>
+        <h1>柚米周末市集 <em>满 99 减 20</em></h1>
+        <p class="promo-sub">产地直采 · 冷链到家 · 新客首单立减 10 元</p>
+      </div>
+      <ul class="promo-cards">
+        <li><span class="promo-emoji" aria-hidden="true">🚚</span><div><strong>满 59 元包邮</strong><small>产地冷链直发</small></div></li>
+        <li><span class="promo-emoji" aria-hidden="true">🎁</span><div><strong>新客立减 10 元</strong><small>首单结算自动抵扣</small></div></li>
+        <li><span class="promo-emoji" aria-hidden="true">⏰</span><div><strong>每日 8 点上新</strong><small>限量鲜果先到先得</small></div></li>
+      </ul>
+    </section>
+
+    <section class="catalog" aria-label="商品列表">
+      <div class="catalog-bar">
+        <h2 id="result-title">全部好物</h2>
+        <p class="result-count" id="result-count"></p>
+        <button type="button" class="reset-btn" id="reset-filters" hidden>清空筛选</button>
+      </div>
+
+      <div class="grid" id="product-grid"></div>
+
+      <div class="empty" id="empty-state" role="status" hidden>
+        <span class="empty-icon" aria-hidden="true">🧺</span>
+        <p class="empty-title">没有找到相关商品</p>
+        <p class="empty-desc" id="empty-kw-line">与 “<span id="empty-keyword"></span>” 匹配的商品为空,试试其他关键词。</p>
+        <p class="empty-desc">可以清空筛选,查看全部好物。</p>
+        <button type="button" class="empty-reset" id="empty-reset">清空筛选</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>柚米集市 · 单文件离线演示页面 | 本页不发起任何网络请求 | 店名、商品与价格均为原创虚构</p>
+  </footer>
+
+</div>
+
+<script>
+'use strict';
+/* ================= 数据层(纯逻辑,可独立测试) ================= */
+var CATEGORIES = [
+  { id: 'all',    name: '全部' },
+  { id: 'fruit',  name: '新鲜果蔬' },
+  { id: 'pantry', name: '粮油调味' },
+  { id: 'snack',  name: '零食茶点' },
+  { id: 'drink',  name: '饮品冲调' },
+  { id: 'home',   name: '家居日用' }
+];
+
+var PRODUCTS = [
+  { id: 'p01', name: '阳光玫瑰青提 1kg',      desc: '脆甜无籽,带淡淡玫瑰香',       price: 29.9, emoji: '🍇', category: 'fruit',  tone: 't1',  tags: ['青提', '提子', '葡萄', '水果'] },
+  { id: 'p02', name: '海南贵妃芒 2 粒装',     desc: '核薄肉厚,树上自然熟',         price: 19.9, emoji: '🥭', category: 'fruit',  tone: 't2',  tags: ['芒果', '贵妃芒', '水果'] },
+  { id: 'p03', name: '霜打小番茄 500g',       desc: '酸甜爆汁,当水果吃的番茄',     price: 12.5, emoji: '🍅', category: 'fruit',  tone: 't3',  tags: ['番茄', '圣女果', '蔬菜'] },
+  { id: 'p04', name: '东北五常大米 5kg',      desc: '当季新米,开袋有米香',         price: 49.9, emoji: '🍚', category: 'pantry', tone: 't4',  tags: ['大米', '五常', '粮油'] },
+  { id: 'p05', name: '古法压榨花生油 1.8L',   desc: '物理压榨,浓香不腻',           price: 59.9, emoji: '🥜', category: 'pantry', tone: 't5',  tags: ['花生油', '食用油', '粮油'] },
+  { id: 'p06', name: '头道原酿酱油 500ml',    desc: '180 天慢酿,配料表干净',       price: 15.8, emoji: '🍶', category: 'pantry', tone: 't6',  tags: ['酱油', '调味', '酿造'] },
+  { id: 'p07', name: '桂花乌龙茶 100g',       desc: '秋桂窨制,冷泡热泡皆宜',       price: 39.0, emoji: '🍵', category: 'snack',  tone: 't7',  tags: ['乌龙茶', '桂花', '茶叶'] },
+  { id: 'p08', name: '手作坚果曲奇 250g',     desc: '黄油香酥,四种坚果颗粒',       price: 24.9, emoji: '🍪', category: 'snack',  tone: 't8',  tags: ['曲奇', '饼干', '坚果', '烘焙'] },
+  { id: 'p09', name: 'Cold Brew 冷萃咖啡液 8 颗', desc: '0 糖 0 脂,加水加奶都好喝', price: 45.0, emoji: '☕', category: 'drink',  tone: 't9',  tags: ['cold brew', 'coffee', '冷萃', '咖啡'] },
+  { id: 'p10', name: '柚子气泡水 6 罐装',     desc: '真果汁气泡,冰镇更清爽',       price: 27.6, emoji: '🥤', category: 'drink',  tone: 't10', tags: ['气泡水', '柚子', '饮料', 'soda'] },
+  { id: 'p11', name: '竹纤维洁面巾 3 卷装',   desc: '加厚珍珠纹,干湿两用',         price: 21.9, emoji: '🧻', category: 'home',   tone: 't11', tags: ['洁面巾', '纸巾', '家居'] }
+];
+
+function normalizeKeyword(kw) {
+  return String(kw == null ? '' : kw).trim().toLowerCase();
+}
+function categoryName(id) {
+  for (var i = 0; i < CATEGORIES.length; i++) {
+    if (CATEGORIES[i].id === id) { return CATEGORIES[i].name; }
+  }
+  return '全部';
+}
+/* 分类 + 关键词组合判定:结果为两者交集;关键词不区分大小写 */
+function matchesProduct(product, categoryId, keyword) {
+  var inCategory = !categoryId || categoryId === 'all' || product.category === categoryId;
+  if (!inCategory) { return false; }
+  var kw = normalizeKeyword(keyword);
+  if (!kw) { return true; }
+  var haystack = (product.name + ' ' + product.desc + ' ' + (product.tags || []).join(' ')).toLowerCase();
+  return haystack.indexOf(kw) !== -1;
+}
+function applyFilters(products, categoryId, keyword) {
+  return products.filter(function (p) { return matchesProduct(p, categoryId, keyword); });
+}
+function formatPrice(n) { return Number(n).toFixed(2); }
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
+/* ================= 视图层 ================= */
+var state = { category: 'all', keyword: '', cart: 0 };
+
+function el(id) { return document.getElementById(id); }
+
+function buildCategoryNav() {
+  var nav = el('cat-nav');
+  nav.innerHTML = CATEGORIES.map(function (c) {
+    return '<button type="button" class="cat-pill" data-cat="' + c.id + '" aria-pressed="false">' + escapeHtml(c.name) + '</button>';
+  }).join('');
+}
+
+function productCardHtml(p) {
+  return '<article class="card" data-id="' + p.id + '">' +
+      '<div class="card-media ' + p.tone + '" aria-hidden="true"><span>' + p.emoji + '</span></div>' +
+      '<div class="card-body">' +
+        '<h3 class="card-name">' + escapeHtml(p.name) + '</h3>' +
+        '<p class="card-desc">' + escapeHtml(p.desc) + '</p>' +
+        '<div class="card-foot">' +
+          '<p class="card-price"><small>¥</small>' + formatPrice(p.price) + '</p>' +
+          '<button type="button" class="add-cart" data-id="' + p.id + '" aria-label="加入购物车:' + escapeHtml(p.name) + '">加入购物车</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>';
+}
+
+function render() {
+  var list = applyFilters(PRODUCTS, state.category, state.keyword);
+  var grid = el('product-grid');
+  var empty = el('empty-state');
+  var kw = normalizeKeyword(state.keyword);
+  var hasFilter = state.category !== 'all' || kw !== '';
+
+  if (list.length > 0) {
+    grid.innerHTML = list.map(productCardHtml).join('');
+    grid.hidden = false;
+    empty.hidden = true;
+  } else {
+    grid.innerHTML = '';
+    grid.hidden = true;
+    empty.hidden = false;
+    el('empty-kw-line').hidden = kw === '';
+    el('empty-keyword').textContent = state.keyword.trim();
+  }
+
+  el('result-title').textContent = state.category === 'all' ? '全部好物' : categoryName(state.category);
+  el('result-count').textContent = hasFilter
+    ? ('为你找到 ' + list.length + ' 件商品')
+    : ('共 ' + list.length + ' 件商品');
+  el('reset-filters').hidden = !hasFilter;
+  el('search-clear').hidden = state.keyword === '';
+
+  var pills = el('cat-nav').querySelectorAll('.cat-pill');
+  for (var i = 0; i < pills.length; i++) {
+    var isActive = pills[i].getAttribute('data-cat') === state.category;
+    pills[i].classList.toggle('active', isActive);
+    pills[i].setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  }
+}
+
+function updateCart(bump) {
+  var badge = el('cart-count');
+  badge.textContent = String(state.cart);
+  if (bump) {
+    badge.classList.remove('bump');
+    void badge.offsetWidth; /* 重新触发动画 */
+    badge.classList.add('bump');
+  }
+}
+
+function addToCart(id, qty) {
+  var found = null;
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (PRODUCTS[i].id === id) { found = PRODUCTS[i]; break; }
+  }
+  if (!found) { return false; }
+  state.cart += (qty || 1);
+  updateCart(true);
+  return true;
+}
+
+function resetFilters() {
+  el('search-input').value = '';
+  state.keyword = '';
+  state.category = 'all';
+  render();
+}
+
+function initApp() {
+  buildCategoryNav();
+  render();
+  updateCart(false);
+
+  var input = el('search-input');
+  var form = el('search-form');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    state.keyword = input.value;
+    render();
+  });
+  input.addEventListener('input', function () {
+    state.keyword = input.value;
+    render();
+  });
+  el('search-clear').addEventListener('click', function () {
+    input.value = '';
+    state.keyword = '';
+    render();
+    input.focus();
+  });
+  el('cat-nav').addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.cat-pill') : null;
+    if (!btn) { return; }
+    state.category = btn.getAttribute('data-cat');
+    render();
+  });
+  el('reset-filters').addEventListener('click', resetFilters);
+  el('empty-reset').addEventListener('click', resetFilters);
+  el('product-grid').addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.add-cart') : null;
+    if (!btn) { return; }
+    if (addToCart(btn.getAttribute('data-id'), 1)) {
+      btn.classList.add('added');
+      btn.textContent = '已加入 ✓';
+      setTimeout(function () {
+        btn.classList.remove('added');
+        btn.textContent = '加入购物车';
+      }, 900);
+    }
+  });
+}
+
+/* 仅在浏览器环境执行 DOM 初始化(便于离线纯逻辑自测) */
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+}
+</script>
+</body>
+</html>
