@@ -5,7 +5,7 @@
 运行方式（在 case 目录内）：
     python3 -m unittest discover -s tests -v
 
-测试数据库一律使用 ``tempfile.mkdtemp()``，继不写默认 ``data/issues.db``，
+测试数据库一律使用 ``tempfile.mkdtemp()``，绝不写默认 ``data/issues.db``，
 结束时整目录删除，因此运行本测试不会污染仓库（AC-F6）。
 """
 
