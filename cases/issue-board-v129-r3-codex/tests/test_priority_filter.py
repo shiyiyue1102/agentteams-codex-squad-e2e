@@ -31,7 +31,7 @@ from test_api import (  # noqa: E402
 )
 
 setUpModule = test_api.setUpModule
-teardownModule = test_api.tearDownModule
+tearDownModule = test_api.tearDownModule
 
 VALID_PRIORITY = ("high", "medium", "low")
 EXPECTED_MESSAGE = "priority 取值必须是 high / medium / low 之一"
