@@ -109,7 +109,7 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, UnicodeDecodeError):
             raise ApiError(400, "invalid_input", "请求体必须是合法 JSON")
         if not isinstance(data, dict):
-            raise ApiError(400, "invalid_input", "请求体必须是 JSON 对象")
+            raise ApiError(400, "invalid_input", "请求体必须是合法 JSON 对象")
         return data
 
     @staticmethod
