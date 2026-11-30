@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天猫 - 理想生活上天猫</title>
+  <style>
+    :root {
+      --tmall-red: #FF0036;
+      --tmall-dark-red: #CC002B;
+      --bg-gray: #F5F5F5;
+      --text-primary: #333333;
+      --text-secondary: #999999;
+      --price-orange: #FF4400;
+      --white: #FFFFFF;
+      --border-color: #E5E5E5;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+      --radius-card: 8px;
+      --radius-btn: 20px;
+      --spacing: 16px;
+      --spacing-lg: 24px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg-gray);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== 顶部工具栏 ===== */
+    .top-bar {
+      background: #2C2C2C;
+      color: #CCCCCC;
+      font-size: 12px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    .top-bar a {
+      color: #CCCCCC;
+      padding: 0 10px;
+      transition: color 0.2s;
+    }
+    .top-bar a:hover { color: var(--white); }
+    .top-bar__left, .top-bar__right { display: flex; align-items: center; gap: 4px; }
+    .top-bar__divider { color: #555; margin: 0 4px; }
+
+    /* ===== 主导航栏 ===== */
+    .header {
+      background: var(--white);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      z-index: 100;
+    }
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--tmall-red);
+      letter-spacing: 2px;
+      flex-shrink: 0;
+    }
+    .header__logo-icon {
+      width: 40px; height: 40px;
+      background: var(--tmall-red);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 20px; font-weight: bold;
+    }
+    .header__search {
+      display: flex;
+      flex: 1;
+      max-width: 560px;
+      margin: 0 40px;
+    }
+    .header__search-input {
+      flex: 1;
+      height: 40px;
+      border: 2px solid var(--tmall-red);
+      border-right: none;
+      border-radius: var(--radius-btn) 0 0 var(--radius-btn);
+      padding: 0 16px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .header__search-input:focus {
+      border-color: var(--tmall-dark-red);
+      box-shadow: 0 0 0 3px rgba(255,0,54,0.12);
+    }
+    .header__search-btn {
+      width: 80px;
+      height: 40px;
+      background: var(--tmall-red);
+      color: var(--white);
+      border: none;
+      border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .header__search-btn:hover { background: var(--tmall-dark-red); }
+    .header__cart {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-btn);
+      font-size: 14px;
+      color: var(--tmall-red);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      flex-shrink: 0;
+    }
+    .header__cart:hover { background: #FFF0F2; border-color: var(--tmall-red); }
+    .header__cart-icon { font-size: 18px; }
+    .header__hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: var(--text-primary);
+      padding: 4px;
+    }
+
+    /* ===== 分类导航 ===== */
+    .category-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .category-nav__list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 40px;
+      height: 44px;
+      overflow-x: auto;
+    }
+    .category-nav__item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+      border-radius: var(--radius-btn);
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .category-nav__item:hover {
+      color: var(--tmall-red);
+      background: #FFF0F2;
+    }
+    .category-nav__icon { font-size: 16px; }
+
+    /* ===== 轮播横幅 ===== */
+    .hero {
+      max-width: 1200px;
+      margin: var(--spacing-lg) auto;
+      padding: 0 var(--spacing);
+      position: relative;
+    }
+    .hero__slider {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .hero__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--white);
+      text-align: center;
+    }
+    .hero__slide--active { opacity: 1; }
+    .hero__slide:nth-child(1) { background: linear-gradient(135deg, #FF0036 0%, #FF6B6B 100%); }
+    .hero__slide:nth-child(2) { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .hero__slide:nth-child(3) { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+    .hero__title { font-size: 32px; font-weight: 800; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+    .hero__subtitle { font-size: 18px; opacity: 0.9; }
+    .hero__btn {
+      margin-top: 20px;
+      padding: 10px 32px;
+      background: var(--white);
+      color: var(--tmall-red);
+      border: none;
+      border-radius: var(--radius-btn);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero__btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .hero__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.85);
+      border: none;
+      border-radius: 50%;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.2s;
+      z-index: 10;
+    }
+    .hero__arrow:hover { background: var(--white); }
+    .hero__arrow--prev { left: 12px; }
+    .hero__arrow--next { right: 12px; }
+    .hero__dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    .hero__dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.5);
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .hero__dot--active { background: var(--white); transform: scale(1.2); }
+
+    /* ===== 商品展示区 ===== */
+    .products {
+      max-width: 1200px;
+      margin: 0 auto var(--spacing-lg);
+      padding: 0 var(--spacing);
+    }
+    .products__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing);
+    }
+    .products__title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .products__title::before {
+      content: "";
+      width: 4px; height: 22px;
+      background: var(--tmall-red);
+      border-radius: 2px;
+    }
+    .products__more {
+      font-size: 14px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .products__more:hover { color: var(--tmall-red); }
+    .products__grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--spacing);
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .product-card__image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 13px;
+      position: relative;
+    }
+    .product-card__image--tag {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: var(--tmall-red);
+      color: var(--white);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .product-card__body { padding: 12px; }
+    .product-card__name {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+      height: 39px;
+    }
+    .product-card__price {
+      color: var(--price-orange);
+      font-size: 18px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+    }
+    .product-card__price::before { content: "¥"; font-size: 13px; margin-right: 2px; }
+    .product-card__original {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      margin-left: 6px;
+      font-weight: 400;
+    }
+    .product-card__sold {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ===== 页脚 ===== */
+    .footer {
+      background: #2C2C2C;
+      color: #AAAAAA;
+      padding: 40px 40px 24px;
+    }
+    .footer__grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--spacing-lg);
+      padding-bottom: 24px;
+      border-bottom: 1px solid #444;
+    }
+    .footer__col__title {
+      color: var(--white);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .footer__col a {
+      display: block;
+      font-size: 13px;
+      color: #AAAAAA;
+      padding: 3px 0;
+      transition: color 0.2s;
+    }
+    .footer__col a:hover { color: var(--tmall-red); }
+    .footer__bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+      line-height: 2;
+    }
+    .footer__bottom a { color: #999; margin: 0 8px; }
+    .footer__bottom a:hover { color: var(--white); }
+
+    /* ===== 移动端导航面板 ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 999;
+    }
+    .mobile-nav__panel {
+      width: 280px;
+      height: 100%;
+      background: var(--white);
+      padding: 20px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-nav--open .mobile-nav__panel { transform: translateX(0); }
+    .mobile-nav__close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      float: right;
+      padding: 4px;
+    }
+    .mobile-nav__item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 0;
+      font-size: 15px;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+    }
+    .mobile-nav__item:hover { color: var(--tmall-red); }
+
+    /* ===== 响应式 - 平板 ===== */
+    @media (max-width: 1199px) {
+      .products__grid { grid-template-columns: repeat(3, 1fr); }
+      .footer__grid { grid-template-columns: repeat(2, 1fr); }
+      .header { padding: 14px 20px; }
+      .top-bar { padding: 0 20px; }
+      .category-nav__list { padding: 0 20px; }
+      .hero { padding: 0 20px; }
+      .products { padding: 0 20px; }
+      .footer { padding: 30px 20px 20px; }
+    }
+
+    /* ===== 响应式 - 手机 ===== */
+    @media (max-width: 767px) {
+      .top-bar { display: none; }
+      .header__search { margin: 0 12px; }
+      .header__cart span { display: none; }
+      .header__cart { padding: 8px 10px; }
+      .header__hamburger { display: block; }
+      .mobile-nav { display: block; }
+      .category-nav__list { padding: 0 12px; justify-content: flex-start; }
+      .hero__slider { height: 200px; }
+      .hero__title { font-size: 22px; }
+      .hero__subtitle { font-size: 14px; }
+      .products__grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .products__title { font-size: 18px; }
+      .product-card__name { font-size: 13px; height: 36px; }
+      .product-card__price { font-size: 16px; }
+      .footer__grid { grid-template-columns: 1fr; gap: 16px; }
+      .hero { margin: 12px auto; }
+      .hero__arrow { width: 32px; height: 32px; font-size: 16px; }
+    }
+
+    @media (max-width: 479px) {
+      .header { padding: 10px 12px; }
+      .header__logo { font-size: 22px; }
+      .header__logo-icon { width: 32px; height: 32px; font-size: 16px; }
+      .header__search-input { height: 36px; }
+      .header__search-btn { width: 64px; height: 36px; font-size: 13px; }
+      .products__grid { gap: 8px; }
+      .product-card__body { padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部工具栏 -->
+  <div class="top-bar">
+    <div class="top-bar__left">
+      <a href="#">登录</a><span class="top-bar__divider">|</span>
+      <a href="#">注册</a><span class="top-bar__divider">|</span>
+      <a href="#">手机逛天猫</a>
+    </div>
+    <div class="top-bar__right">
+      <a href="#">我的收藏</a><span class="top-bar__divider">|</span>
+      <a href="#">我的订单</a><span class="top-bar__divider">|</span>
+      <a href="#">客服中心</a><span class="top-bar__divider">|</span>
+      <a href="#">商家入驻</a>
+    </div>
+  </div>
+
+  <!-- 主导航栏 -->
+  <header class="header">
+    <div class="header__logo">
+      <div class="header__logo-icon">猫</div>
+      <span>天猫</span>
+    </div>
+    <div class="header__search">
+      <input type="text" class="header__search-input" placeholder="搜索商品、品牌或店铺">
+      <button class="header__search-btn">搜索</button>
+    </div>
+    <div class="header__cart">
+      <span class="header__cart-icon">🛒</span>
+      <span>购物车</span>
+    </div>
+    <button class="header__hamburger" id="hamburgerBtn" aria-label="菜单">☰</button>
+  </header>
+
+  <!-- 分类导航 -->
+  <nav class="category-nav">
+    <ul class="category-nav__list">
+      <li class="category-nav__item"><span class="category-nav__icon">👔</span>服饰</li>
+      <li class="category-nav__item"><span class="category-nav__icon">💄</span>美妆</li>
+      <li class="category-nav__item"><span class="category-nav__icon">🏠</span>家居</li>
+      <li class="category-nav__item"><span class="category-nav__icon">📱</span>数码</li>
+      <li class="category-nav__item"><span class="category-nav__icon">🍎</span>食品</li>
+      <li class="category-nav__item"><span class="category-nav__icon">⚽</span>运动</li>
+      <li class="category-nav__item"><span class="category-nav__icon">📚</span>图书</li>
+      <li class="category-nav__item"><span class="category-nav__icon">🧸</span>母婴</li>
+      <li class="category-nav__item"><span class="category-nav__icon">🚗</span>汽车</li>
+      <li class="category-nav__item"><span class="category-nav__icon">💊</span>健康</li>
+    </ul>
+  </nav>
+
+  <!-- 轮播横幅 -->
+  <section class="hero">
+    <div class="hero__slider" id="heroSlider">
+      <div class="hero__slide hero__slide--active">
+        <div class="hero__title">天猫双12年终盛典</div>
+        <div class="hero__subtitle">跨店每满300减40 · 爆款直降</div>
+        <button class="hero__btn">立即抢购</button>
+      </div>
+      <div class="hero__slide">
+        <div class="hero__title">品牌超级日</div>
+        <div class="hero__subtitle">大牌限时5折起 · 新品首发</div>
+        <button class="hero__btn">查看详情</button>
+      </div>
+      <div class="hero__slide">
+        <div class="hero__title">天猫超市</div>
+        <div class="hero__subtitle">日用百货 · 满88包邮 · 次日送达</div>
+        <button class="hero__btn">去逛逛</button>
+      </div>
+      <button class="hero__arrow hero__arrow--prev" id="prevBtn">&#10094;</button>
+      <button class="hero__arrow hero__arrow--next" id="nextBtn">&#10095;</button>
+      <div class="hero__dots" id="heroDots">
+        <button class="hero__dot hero__dot--active" data-index="0"></button>
+        <button class="hero__dot" data-index="1"></button>
+        <button class="hero__dot" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 商品展示区 -->
+  <main class="products">
+    <div class="products__header">
+      <h2 class="products__title">猜你喜欢</h2>
+      <span class="products__more">查看更多 ›</span>
+    </div>
+    <div class="products__grid">
+      <div class="product-card">
+        <div class="product-card__image">
+          <span class="product-card__image--tag">热卖</span>
+          📱 商品图片
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__name">Apple iPhone 16 Pro Max 256GB 沙漠色钛金属</div>
+          <div class="product-card__price">9999<span class="product-card__original">¥10999</span></div>
+          <div class="product-card__sold">已售 2.3万+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">👗 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">2024冬季新款羽绒服女中长款白鸭绒加厚保暖外套</div>
+          <div class="product-card__price">399<span class="product-card__original">¥899</span></div>
+          <div class="product-card__sold">已售 5600+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">
+          <span class="product-card__image--tag">新品</span>
+          🎧 商品图片
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__name">Sony WH-1000XM5 无线降噪头戴式蓝牙耳机</div>
+          <div class="product-card__price">1999<span class="product-card__original">¥2699</span></div>
+          <div class="product-card__sold">已售 8900+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">🏠 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">北欧简约全实木餐桌椅组合小户型家用饭桌</div>
+          <div class="product-card__price">1280<span class="product-card__original">¥2580</span></div>
+          <div class="product-card__sold">已售 1200+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">
+          <span class="product-card__image--tag">5折</span>
+          💄 商品图片
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__name">SK-II神仙水护肤精华露230ml补水保湿提亮肤色</div>
+          <div class="product-card__price">799<span class="product-card__original">¥1590</span></div>
+          <div class="product-card__sold">已售 3.8万+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">🍎 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">新疆阿克苏冰糖心苹果5斤装新鲜水果当季整箱</div>
+          <div class="product-card__price">39.9<span class="product-card__original">¥69.9</span></div>
+          <div class="product-card__sold">已售 12万+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">⌚ 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">Apple Watch Series 10 GPS版 46mm 铝合金表壳</div>
+          <div class="product-card__price">3199<span class="product-card__original">¥3599</span></div>
+          <div class="product-card__sold">已售 6700+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">
+          <span class="product-card__image--tag">爆款</span>
+          🧸 商品图片
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__name">乐高机械组42179 星球大战千年隼拼装积木玩具</div>
+          <div class="product-card__price">599<span class="product-card__original">¥899</span></div>
+          <div class="product-card__sold">已售 4500+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">👟 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">Nike Air Max 270 男子气垫缓震跑步运动鞋</div>
+          <div class="product-card__price">699<span class="product-card__original">¥1099</span></div>
+          <div class="product-card__sold">已售 1.5万+</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-card__image">📚 商品图片</div>
+        <div class="product-card__body">
+          <div class="product-card__name">活着 余华 正版原著经典文学小说畅销书</div>
+          <div class="product-card__price">19.9<span class="product-card__original">¥39.0</span></div>
+          <div class="product-card__sold">已售 28万+</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <div class="footer__col__title">购物指南</div>
+        <a href="#">购物流程</a>
+        <a href="#">会员介绍</a>
+        <a href="#">常见问题</a>
+        <a href="#">联系客服</a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col__title">配送方式</div>
+        <a href="#">配送范围</a>
+        <a href="#">配送费用</a>
+        <a href="#">签收须知</a>
+        <a href="#">海外配送</a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col__title">售后服务</div>
+        <a href="#">退换货政策</a>
+        <a href="#">价格保护</a>
+        <a href="#">发票说明</a>
+        <a href="#">维修服务</a>
+      </div>
+      <div class="footer__col">
+        <div class="footer__col__title">关于我们</div>
+        <a href="#">关于天猫</a>
+        <a href="#">商家入驻</a>
+        <a href="#">加入我们</a>
+        <a href="#">隐私政策</a>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div>© 2026 Tmall.com 版权所有</div>
+      <div>
+        <a href="#">增值电信业务经营许可证</a>
+        <a href="#">营业执照</a>
+        <a href="#">违法和不良信息举报</a>
+      </div>
+      <div>浙ICP备XXXXXXXX号-1 · 浙公网安备 XXXXXXXXXXXXX号</div>
+    </div>
+  </footer>
+
+  <!-- 移动端导航面板 -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav__panel">
+      <button class="mobile-nav__close" id="mobileNavClose">✕</button>
+      <div style="clear:both; padding-top: 30px;">
+        <div class="mobile-nav__item"><span>👔</span>服饰</div>
+        <div class="mobile-nav__item"><span>💄</span>美妆</div>
+        <div class="mobile-nav__item"><span>🏠</span>家居</div>
+        <div class="mobile-nav__item"><span>📱</span>数码</div>
+        <div class="mobile-nav__item"><span>🍎</span>食品</div>
+        <div class="mobile-nav__item"><span>⚽</span>运动</div>
+        <div class="mobile-nav__item"><span>📚</span>图书</div>
+        <div class="mobile-nav__item"><span>🧸</span>母婴</div>
+        <div class="mobile-nav__item"><span>🚗</span>汽车</div>
+        <div class="mobile-nav__item"><span>💊</span>健康</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== 轮播逻辑 =====
+    (function() {
+      var slides = document.querySelectorAll('.hero__slide');
+      var dots = document.querySelectorAll('.hero__dot');
+      var prevBtn = document.getElementById('prevBtn');
+      var nextBtn = document.getElementById('nextBtn');
+      var current = 0;
+      var total = slides.length;
+      var timer = null;
+
+      function goTo(index) {
+        slides[current].classList.remove('hero__slide--active');
+        dots[current].classList.remove('hero__dot--active');
+        current = (index + total) % total;
+        slides[current].classList.add('hero__slide--active');
+        dots[current].classList.add('hero__dot--active');
+      }
+
+      function startAuto() {
+        timer = setInterval(function() { goTo(current + 1); }, 4000);
+      }
+      function stopAuto() { clearInterval(timer); }
+
+      prevBtn.addEventListener('click', function() { stopAuto(); goTo(current - 1); startAuto(); });
+      nextBtn.addEventListener('click', function() { stopAuto(); goTo(current + 1); startAuto(); });
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          stopAuto();
+          goTo(parseInt(this.getAttribute('data-index')));
+          startAuto();
+        });
+      });
+      startAuto();
+    })();
+
+    // ===== 移动端菜单 =====
+    (function() {
+      var hamburger = document.getElementById('hamburgerBtn');
+      var mobileNav = document.getElementById('mobileNav');
+      var closeBtn = document.getElementById('mobileNavClose');
+
+      hamburger.addEventListener('click', function() {
+        mobileNav.style.display = 'block';
+        requestAnimationFrame(function() {
+          mobileNav.classList.add('mobile-nav--open');
+        });
+      });
+
+      function closeMenu() {
+        mobileNav.classList.remove('mobile-nav--open');
+        setTimeout(function() { mobileNav.style.display = 'none'; }, 300);
+      }
+
+      closeBtn.addEventListener('click', closeMenu);
+      mobileNav.addEventListener('click', function(e) {
+        if (e.target === mobileNav) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
