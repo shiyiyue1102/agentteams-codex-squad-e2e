@@ -69,103 +69,80 @@
     .category-icon { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; }
     .category-item:nth-child(1) .category-icon { background: #FF6B6B; }
     .category-item:nth-child(2) .category-icon { background: #4ECDC4; }
-    .category-item:nth-child(3) .category-icon { background: #FFD166; }
-    .category-item:nth-child(4) .category-icon { background: #6C5CE7; }
-    .category-item:nth-child(5) .category-icon { background: #A29BFE; }
-    .category-item:nth-child(6) .category-icon { background: #00B894; }
-    .category-item:nth-child(7) .category-icon { background: #E17055; }
-    .category-item:nth-child(8) .category-icon { background: #0984E3; }
+    .category-item:nth-child(3) .category-icon { background: #4A90D9; }
+    .category-item:nth-child(4) .category-icon { background: #F39C12; }
+    .category-item:nth-child(5) .category-icon { background: #27AE60; }
+    .category-item:nth-child(6) .category-icon { background: #E74C3C; }
+    .category-item:nth-child(7) .category-icon { background: #8E44AD; }
+    .category-item:nth-child(8) .category-icon { background: #2980B9; }
     .category-label { font-size: 13px; color: var(--text-secondary); }
     .products-section { max-width: var(--max-width); margin: 0 auto 32px; padding: 0 16px; }
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-    .section-title { font-size: 22px; font-weight: 700; color: var(--text-primary); position: relative; padding-left: 16px; }
-    .section-title::before { content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 4px; height: 22px; background: var(--tmall-red); border-radius: 2px; }
-    .section-more { font-size: 14px; color: var(--text-light); transition: color .2s; }
-    .section-more:hover { color: var(--tmall-red); }
+    .section-title { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+    .section-more { font-size: 14px; color: var(--tmall-red); }
     .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .product-card { background: var(--bg-white); border-radius: var(--card-radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: all .3s; cursor: pointer; }
-    .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
-    .product-image { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .product-image-placeholder { font-size: 40px; }
-    .product-card:nth-child(1) .product-image { background: linear-gradient(135deg, #FFE5E5, #FFF0F0); }
-    .product-card:nth-child(2) .product-image { background: linear-gradient(135deg, #E5F5F0, #F0FFF8); }
-    .product-card:nth-child(3) .product-image { background: linear-gradient(135deg, #FFF5E5, #FFFBF0); }
-    .product-card:nth-child(4) .product-image { background: linear-gradient(135deg, #F0E5FF, #F8F0FF); }
-    .product-card:nth-child(5) .product-image { background: linear-gradient(135deg, #E5EFFF, #F0F5FF); }
-    .product-card:nth-child(6) .product-image { background: linear-gradient(135deg, #FFE5F5, #FFF0FA); }
-    .product-card:nth-child(7) .product-image { background: linear-gradient(135deg, #E5FFE5, #F0FFF0); }
-    .product-card:nth-child(8) .product-image { background: linear-gradient(135deg, #FFF5E5, #FFFBF0); }
-    .product-tag { position: absolute; top: 8px; left: 8px; background: var(--tmall-red); color: #fff; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500; }
+    .product-card { background: var(--bg-white); border-radius: var(--card-radius); overflow: hidden; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .product-image { position: relative; height: 200px; background: #fafafa; display: flex; align-items: center; justify-content: center; }
+    .product-image-placeholder { font-size: 48px; opacity: .6; }
+    .product-tag { position: absolute; top: 8px; left: 8px; padding: 2px 8px; background: var(--tmall-red); color: #fff; font-size: 12px; border-radius: 4px; }
     .product-info { padding: 12px; }
-    .product-title { font-size: 14px; color: var(--text-primary); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4; }
-    .product-price-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .product-title { font-size: 14px; color: var(--text-primary); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: 42px; margin-bottom: 8px; }
+    .product-price-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
     .product-price { color: var(--tmall-red); font-size: 18px; font-weight: 700; }
     .product-price-symbol { font-size: 12px; }
     .product-sold { font-size: 12px; color: var(--text-light); }
-    .product-shop { font-size: 12px; color: var(--text-secondary); margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border-color); }
-    .footer { background: #2C2C2C; color: #ccc; padding: 40px 0 24px; }
+    .product-shop { font-size: 12px; color: var(--text-light); }
+    .footer { background: #fff; border-top: 1px solid var(--border-color); padding: 32px 0 16px; margin-top: 32px; }
     .footer-inner { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
-    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-bottom: 32px; }
-    .footer-col h4 { color: #fff; font-size: 16px; margin-bottom: 16px; }
-    .footer-col a { display: block; font-size: 14px; color: #aaa; margin-bottom: 8px; transition: color .2s; }
+    .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 24px; }
+    .footer-col h4 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: var(--text-primary); }
+    .footer-col a { display: block; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; transition: color .2s; }
     .footer-col a:hover { color: var(--tmall-red); }
-    .footer-bottom { border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 13px; color: #888; }
-    .footer-bottom a { color: #aaa; margin: 0 8px; }
-    .mobile-nav { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 200; }
-    .mobile-nav.open { display: block; }
-    .mobile-nav-content { background: var(--bg-white); width: 280px; height: 100%; padding: 24px 0; }
-    .mobile-nav-close { padding: 0 16px 16px; font-size: 24px; cursor: pointer; }
-    .mobile-nav-links a { display: block; padding: 14px 24px; font-size: 16px; border-bottom: 1px solid var(--border-color); }
-    @media (max-width: 1199px) {
-      .product-grid { grid-template-columns: repeat(3, 1fr); }
-      .category-grid { grid-template-columns: repeat(4, 1fr); }
-      .banner-slider { height: 280px; }
-    }
+    .footer-bottom { text-align: center; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-light); }
+    .footer-bottom a { margin: 0 8px; color: var(--text-light); }
+    @media (max-width: 1199px) { .category-grid { grid-template-columns: repeat(4, 1fr); } .product-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 767px) {
       .top-bar { display: none; }
-      .header-inner { flex-wrap: wrap; gap: 12px; }
-      .search-bar { order: 3; max-width: 100%; flex-basis: 100%; }
-      .header-actions { display: none; }
       .hamburger { display: block; }
-      .nav-links { display: none; }
-      .product-grid { grid-template-columns: 1fr; }
-      .category-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px; }
-      .category-icon { width: 40px; height: 40px; font-size: 18px; }
+      .header-inner { gap: 12px; }
+      .search-bar { max-width: none; }
+      .header-actions { gap: 12px; }
+      .header-action span { display: none; }
+      .main-nav { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.5); z-index: 999; display: none; }
+      .main-nav.open { display: block; }
+      .nav-inner { background: var(--tmall-red); padding: 16px; }
+      .nav-links { flex-direction: column; }
+      .nav-links a { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.15); }
       .banner-slider { height: 200px; }
-      .banner-content h2 { font-size: 24px; }
+      .banner-content h2 { font-size: 22px; }
       .banner-content p { font-size: 14px; }
-      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
-      .logo-text { font-size: 20px; }
-      .logo-icon { width: 40px; height: 40px; font-size: 16px; }
-    }
-    @media (max-width: 480px) {
-      .category-grid { grid-template-columns: repeat(4, 1fr); }
-      .product-image { height: 160px; }
+      .category-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 16px; }
+      .category-icon { width: 36px; height: 36px; font-size: 16px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
   <div class="top-bar"><div class="top-bar-inner">
     <div><a href="#">天猫首页</a><a href="#">喵鲜配</a><a href="#">医药馆</a><a href="#">品牌闪购</a></div>
-    <div><a href="#">登录</a><a href="#">注册</a><a href="#">我的订单</a><a href="#">购物车</a><a href="#">收藏夹</a></div>
+    <div><a href="#">登录</a><a href="#">注册</a><a href="#">我的淘宝</a></div>
   </div></div>
   <header class="header"><div class="header-inner">
-    <a href="#" class="logo"><div class="logo-icon">猫</div><span class="logo-text">天猫</span></a>
-    <div class="search-bar"><input type="text" placeholder="搜索天猫商品"><button>搜索</button></div>
+    <div class="logo"><div class="logo-icon">猫</div><span class="logo-text">天猫</span></div>
+    <div class="search-bar"><input type="text" placeholder="搜索宝贝..."><button type="submit">搜索</button></div>
     <div class="header-actions">
       <div class="header-action"><div class="header-action-icon">&#128722;</div><span>购物车</span></div>
-      <div class="header-action"><div class="header-action-icon">&#11088;</div><span>收藏夹</span></div>
+      <div class="header-action"><div class="header-action-icon">&#9825;</div><span>收藏夹</span></div>
       <div class="header-action"><div class="header-action-icon">&#128100;</div><span>我的天猫</span></div>
     </div>
-    <button class="hamburger" onclick="document.querySelector('.mobile-nav').classList.add('open')">&#9776;</button>
+    <button class="hamburger" onclick="document.querySelector('.main-nav').classList.toggle('open')">&#9776;</button>
   </div></header>
-  <div class="mobile-nav" onclick="this.classList.remove('open')"><div class="mobile-nav-content" onclick="event.stopPropagation()">
-    <div class="mobile-nav-close" onclick="this.closest('.mobile-nav').classList.remove('open')">&#10005;</div>
-    <div class="mobile-nav-links"><a href="#">首页</a><a href="#">服饰</a><a href="#">美妆</a><a href="#">数码</a><a href="#">家电</a><a href="#">食品</a><a href="#">家居</a><a href="#">母婴</a></div>
-  </div></div>
   <nav class="main-nav"><div class="nav-inner"><div class="nav-links">
     <a href="#" class="active">首页</a><a href="#">服饰内衣</a><a href="#">美妆护肤</a><a href="#">数码家电</a><a href="#">食品生鲜</a><a href="#">家居家装</a><a href="#">母婴玩具</a><a href="#">运动户外</a><a href="#">图书文娱</a>
   </div></div></nav>
+  <main>
   <section class="banner"><div class="banner-slider">
     <div class="banner-slide active"><div class="banner-content"><h2>双11狂欢盛典</h2><p>全场低至5折起 满300减50</p></div></div>
     <div class="banner-slide"><div class="banner-content"><h2>新品首发</h2><p>潮流尖货 抢先体验</p></div></div>
@@ -195,6 +172,7 @@
     <div class="product-card"><div class="product-image"><div class="product-image-placeholder">&#128118;</div></div><div class="product-info"><div class="product-title">婴儿连体衣 纯棉新生儿衣服 0-3-6个月春秋宝宝哈衣爬服</div><div class="product-price-row"><span class="product-price"><span class="product-price-symbol">&#165;</span>69.00</span><span class="product-sold">已售 4.5万</span></div><div class="product-shop">母婴旗舰店 &middot; 天猫母婴</div></div></div>
     <div class="product-card"><div class="product-image"><div class="product-image-placeholder">&#9917;</div><span class="product-tag">运动</span></div><div class="product-info"><div class="product-title">专业跑步鞋 轻便透气减震运动鞋 男女同款马拉松训练鞋</div><div class="product-price-row"><span class="product-price"><span class="product-price-symbol">&#165;</span>259.00</span><span class="product-sold">已售 1.2万</span></div><div class="product-shop">运动旗舰店 &middot; 天猫运动</div></div></div>
   </div></section>
+  </main>
   <footer class="footer"><div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-col"><h4>购物指南</h4><a href="#">购物流程</a><a href="#">会员介绍</a><a href="#">常见问题</a><a href="#">联系客服</a></div>
