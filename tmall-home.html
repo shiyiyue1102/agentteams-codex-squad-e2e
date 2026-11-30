@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天猫 - 理想生活上天猫</title>
+  <style>
+    :root {
+      --tmall-red: #ff0036;
+      --tmall-red-dark: #cc0029;
+      --tmall-orange: #ff6b00;
+      --bg-gray: #f5f5f5;
+      --text-primary: #333;
+      --text-secondary: #666;
+      --text-light: #999;
+      --white: #fff;
+      --border: #e8e8e8;
+      --card-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      --card-hover-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      --max-width: 1200px;
+      --radius: 8px;
+      --radius-sm: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
+      background: var(--bg-gray);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ===== Header: Three-column layout ===== */
+    .header {
+      background: linear-gradient(135deg, var(--tmall-red) 0%, var(--tmall-red-dark) 100%);
+      color: var(--white);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      height: 60px;
+      gap: 20px;
+    }
+
+    .logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--white);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--tmall-red);
+      font-weight: 900;
+    }
+
+    .search-area {
+      flex: 1;
+      display: flex;
+      max-width: 560px;
+      min-width: 200px;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 14px;
+      border: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      font-size: 14px;
+      outline: none;
+      background: var(--white);
+      color: var(--text-primary);
+    }
+
+    .search-input::placeholder { color: var(--text-light); }
+
+    .search-btn {
+      height: 38px;
+      padding: 0 22px;
+      background: var(--tmall-orange);
+      color: var(--white);
+      border: none;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .search-btn:hover { background: #e85d00; }
+
+    .user-area {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .user-link {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.9;
+      transition: opacity 0.2s;
+      cursor: pointer;
+    }
+
+    .user-link:hover { opacity: 1; }
+
+    .user-icon { font-size: 18px; }
+
+    /* ===== Category Navigation ===== */
+    .category-nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-list {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 0;
+    }
+
+    .category-list::-webkit-scrollbar { display: none; }
+
+    .category-item {
+      padding: 12px 16px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .category-item:hover,
+    .category-item.active {
+      color: var(--tmall-red);
+      border-bottom-color: var(--tmall-red);
+    }
+
+    .category-item.active { font-weight: 600; }
+
+    /* ===== Banner / Carousel ===== */
+    .banner-section {
+      padding: 16px 0;
+    }
+
+    .banner-layout {
+      display: flex;
+      gap: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: 320px;
+    }
+
+    .side-categories {
+      width: 200px;
+      flex-shrink: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      padding: 8px 0;
+      overflow-y: auto;
+    }
+
+    .side-cat-item {
+      padding: 10px 16px;
+      color: var(--white);
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+
+    .side-cat-item:hover {
+      background: rgba(255,0,54,0.6);
+    }
+
+    .side-cat-icon { font-size: 16px; }
+
+    .banner-main {
+      flex: 1;
+      position: relative;
+    }
+
+    .carousel {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      animation: carouselSlide 16s ease-in-out infinite;
+    }
+
+    .carousel-slide {
+      width: 25%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: var(--white);
+      text-align: center;
+      padding: 32px;
+    }
+
+    .carousel-slide:nth-child(1) {
+      background: linear-gradient(135deg, #ff0036 0%, #ff6b6b 60%, #ffa502 100%);
+    }
+    .carousel-slide:nth-child(2) {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .carousel-slide:nth-child(3) {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .carousel-slide:nth-child(4) {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+
+    .slide-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(4px);
+    }
+
+    .slide-title {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .slide-desc {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    @keyframes carouselSlide {
+      0%, 20% { transform: translateX(0); }
+      25%, 45% { transform: translateX(-25%); }
+      50%, 70% { transform: translateX(-50%); }
+      75%, 95% { transform: translateX(-75%); }
+      100% { transform: translateX(0); }
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .carousel-dot {
+      width: 24px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255,255,255,0.4);
+      transition: background 0.3s, width 0.3s;
+    }
+
+    .carousel-dot:nth-child(1) {
+      animation: dotActive1 16s ease-in-out infinite;
+    }
+    .carousel-dot:nth-child(2) {
+      animation: dotActive2 16s ease-in-out infinite;
+    }
+    .carousel-dot:nth-child(3) {
+      animation: dotActive3 16s ease-in-out infinite;
+    }
+    .carousel-dot:nth-child(4) {
+      animation: dotActive4 16s ease-in-out infinite;
+    }
+
+    @keyframes dotActive1 {
+      0%, 20% { background: var(--white); width: 32px; }
+      25%, 100% { background: rgba(255,255,255,0.4); width: 24px; }
+    }
+    @keyframes dotActive2 {
+      0%, 20% { background: rgba(255,255,255,0.4); width: 24px; }
+      25%, 45% { background: var(--white); width: 32px; }
+      50%, 100% { background: rgba(255,255,255,0.4); width: 24px; }
+    }
+    @keyframes dotActive3 {
+      0%, 45% { background: rgba(255,255,255,0.4); width: 24px; }
+      50%, 70% { background: var(--white); width: 32px; }
+      75%, 100% { background: rgba(255,255,255,0.4); width: 24px; }
+    }
+    @keyframes dotActive4 {
+      0%, 70% { background: rgba(255,255,255,0.4); width: 24px; }
+      75%, 95% { background: var(--white); width: 32px; }
+      100% { background: rgba(255,255,255,0.4); width: 24px; }
+    }
+
+    /* ===== Section Headers ===== */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: var(--tmall-red);
+      border-radius: 2px;
+    }
+
+    .section-more {
+      font-size: 13px;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+
+    .section-more:hover { color: var(--tmall-red); }
+
+    /* ===== Product Grid ===== */
+    .products-section {
+      padding: 24px 0;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .product-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(255,255,255,0.05) 10px,
+        rgba(255,255,255,0.05) 20px
+      );
+    }
+
+    .product-image span {
+      position: relative;
+      z-index: 1;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--tmall-red);
+      color: var(--white);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .product-info {
+      padding: 10px 12px 12px;
+    }
+
+    .product-name {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 6px;
+      min-height: 36px;
+    }
+
+    .product-price {
+      color: var(--tmall-red);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .product-price::before {
+      content: '\00a5';
+      font-size: 13px;
+      margin-right: 1px;
+    }
+
+    .product-sales {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: #2c2c2c;
+      color: #ccc;
+      padding: 32px 0 20px;
+      margin-top: 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .footer-link {
+      font-size: 13px;
+      color: #aaa;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .footer-link:hover { color: var(--white); }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: #444;
+      margin-bottom: 16px;
+    }
+
+    .footer-info {
+      text-align: center;
+      font-size: 12px;
+      color: #888;
+      line-height: 2;
+    }
+
+    .footer-info a {
+      color: #aaa;
+    }
+
+    .footer-info a:hover {
+      color: var(--white);
+    }
+
+    .footer-icons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* ===== Responsive: Tablet (768px - 1199px) ===== */
+    @media (max-width: 1199px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .side-categories {
+        display: none;
+      }
+
+      .banner-layout {
+        height: 280px;
+      }
+
+      .search-area {
+        max-width: 400px;
+      }
+
+      .slide-title {
+        font-size: 26px;
+      }
+    }
+
+    /* ===== Responsive: Mobile (< 768px) ===== */
+    @media (max-width: 767px) {
+      .header-inner {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .logo-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 16px;
+      }
+
+      .search-area {
+        order: 3;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+      }
+
+      .user-area {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .user-link span:not(.user-icon) {
+        display: none;
+      }
+
+      .banner-layout {
+        height: 180px;
+        border-radius: var(--radius-sm);
+      }
+
+      .side-categories {
+        display: none;
+      }
+
+      .slide-title {
+        font-size: 18px;
+      }
+
+      .slide-desc {
+        font-size: 12px;
+      }
+
+      .slide-badge {
+        font-size: 10px;
+        padding: 2px 10px;
+      }
+
+      .carousel-slide {
+        padding: 16px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .product-image {
+        font-size: 40px;
+      }
+
+      .product-name {
+        font-size: 12px;
+        min-height: 34px;
+      }
+
+      .product-price {
+        font-size: 15px;
+      }
+
+      .section-title {
+        font-size: 17px;
+      }
+
+      .footer-links {
+        gap: 16px;
+      }
+
+      .category-item {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header: Logo + Search + User Entry -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon">&#29483;</div>
+        <span>&#22825;&#29483;</span>
+      </div>
+      <div class="search-area">
+        <input type="text" class="search-input" placeholder="&#25628;&#32034;&#21830;&#21697;&#12289;&#21697;&#29260;&#25110;&#24215;&#38138;" aria-label="&#25628;&#32034;&#21830;&#21697;">
+        <button class="search-btn" aria-label="&#25628;&#32034;">&#25628;&#32034;</button>
+      </div>
+      <div class="user-area">
+        <a class="user-link" href="#">
+          <span class="user-icon">&#128100;</span>
+          <span>&#30331;&#24405;</span>
+        </a>
+        <a class="user-link" href="#">
+          <span class="user-icon">&#128722;</span>
+          <span>&#36141;&#29289;&#36710;</span>
+        </a>
+        <a class="user-link" href="#">
+          <span class="user-icon">&#9825;</span>
+          <span>&#25910;&#34255;&#22843;</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Navigation -->
+  <nav class="category-nav">
+    <div class="container">
+      <div class="category-list" role="tablist">
+        <div class="category-item active" role="tab" aria-selected="true">&#31934;&#36873;&#25512;&#33616;</div>
+        <div class="category-item" role="tab">&#22899;&#35013;</div>
+        <div class="category-item" role="tab">&#30007;&#35013;</div>
+        <div class="category-item" role="tab">&#20869;&#34915;</div>
+        <div class="category-item" role="tab">&#38795;&#38772;</div>
+        <div class="category-item" role="tab">&#31665;&#21253;</div>
+        <div class="category-item" role="tab">&#27597;&#23485;</div>
+        <div class="category-item" role="tab">&#32654;&#22861;</div>
+        <div class="category-item" role="tab">&#25163;&#26426;</div>
+        <div class="category-item" role="tab">&#25968;&#30721;</div>
+        <div class="category-item" role="tab">&#23478;&#30005;</div>
+        <div class="category-item" role="tab">&#39135;&#21697;</div>
+        <div class="category-item" role="tab">&#23621;&#23478;</div>
+        <div class="category-item" role="tab">&#36816;&#21160;</div>
+        <div class="category-item" role="tab">&#22270;&#20070;</div>
+        <div class="category-item" role="tab">&#27773;&#36710;</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner / Carousel with Side Category Panel -->
+  <section class="banner-section">
+    <div class="container">
+      <div class="banner-layout">
+        <!-- Side Categories (Desktop only) -->
+        <aside class="side-categories">
+          <div class="side-cat-item"><span class="side-cat-icon">&#128087;</span> &#22899;&#35013; / &#30007;&#35013;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128090;</span> &#38795;&#38772; / &#31665;&#21253;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128176;</span> &#32654;&#22861; / &#20010;&#25252;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128241;</span> &#25163;&#26426; / &#25968;&#30721;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#127787;</span> &#23478;&#30005; / &#23621;&#23478;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#127828;</span> &#39135;&#21697; / &#29983;&#39089;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128062;</span> &#27597;&#23485; / &#29609;&#20855;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128218;</span> &#22270;&#20070; / &#25991;&#20855;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#127936;</span> &#36816;&#21160; / &#25143;&#22806;</div>
+          <div class="side-cat-item"><span class="side-cat-icon">&#128663;</span> &#27773;&#36710; / &#29992;&#21697;</div>
+        </aside>
+
+        <!-- Carousel Area -->
+        <div class="banner-main">
+          <div class="carousel">
+            <div class="carousel-track">
+              <div class="carousel-slide">
+                <div class="slide-badge">&#38480;&#26102;&#29305;&#24800;</div>
+                <div class="slide-title">&#21452;11&#29417;&#27426;&#30427;&#20856;</div>
+                <div class="slide-desc">&#20840;&#22330;&#28385;300&#20943;50&#65292;&#29190;&#27454;&#30452;&#38477;</div>
+              </div>
+              <div class="carousel-slide">
+                <div class="slide-badge">&#21697;&#29260;&#26032;&#21697;</div>
+                <div class="slide-title">&#31179;&#20908;&#26032;&#21697;&#39318;&#21457;</div>
+                <div class="slide-desc">&#22823;&#29260;&#19978;&#26032;&#65292;&#25250;&#20808;&#20307;&#39564;</div>
+              </div>
+              <div class="carousel-slide">
+                <div class="slide-badge">&#36229;&#32423;&#21697;&#31867;&#26085;</div>
+                <div class="slide-title">&#25968;&#30721;&#23478;&#30005;&#19987;&#22330;</div>
+                <div class="slide-desc">&#29190;&#27454;&#20302;&#33267;5&#25240;&#36215;</div>
+              </div>
+              <div class="carousel-slide">
+                <div class="slide-badge">&#32654;&#39135;&#31934;&#36873;</div>
+                <div class="slide-title">&#20840;&#29699;&#32654;&#39135;&#27719;&#32858;</div>
+                <div class="slide-desc">&#36827;&#21475;&#38646;&#39135;&#28385;99&#20943;30</div>
+              </div>
+            </div>
+            <div class="carousel-dots">
+              <div class="carousel-dot"></div>
+              <div class="carousel-dot"></div>
+              <div class="carousel-dot"></div>
+              <div class="carousel-dot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Recommendations -->
+  <main class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">&#29481;&#20320;&#21916;&#27426;</h2>
+        <span class="section-more">&#26597;&#30475;&#26356;&#22810; &rarr;</span>
+      </div>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+            <span class="product-tag">&#28909;&#21334;</span>
+            <span>&#128087;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">2025&#31179;&#23395;&#26032;&#27454;&#27861;&#24335;&#30861;&#33457;&#36830;&#34988;&#35033; &#25910;&#33136;&#20462;&#36523;&#26174;&#30244;&#20013;&#38271;&#35033;</div>
+            <div class="product-price">168.00</div>
+            <div class="product-sales">&#24050;&#21334; 2.3&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#e3f2fd,#bbdefb)">
+            <span class="product-tag">&#29190;&#27454;</span>
+            <span>&#128086;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#39640;&#33136;&#24377;&#21147;&#20462;&#36523;&#29275;&#20179;&#34988; &#30007;&#22763;&#30452;&#31560;&#20241;&#38386;&#38271;&#34988; &#26149;&#23395;&#26032;&#27454;</div>
+            <div class="product-price">199.00</div>
+            <div class="product-sales">&#24050;&#21334; 1.8&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#f3e5f5,#e1bee7)">
+            <span class="product-tag">&#31934;&#36873;</span>
+            <span>&#127911;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#20027;&#21160;&#38477;&#22122;&#26080;&#32447;&#34013;&#29271;&#32819;&#26426; &#36816;&#21160;&#36305;&#27493;&#36229;&#38271;&#32493;&#33322;&#20837;&#32819;&#24335;</div>
+            <div class="product-price">299.00</div>
+            <div class="product-sales">&#24050;&#21334; 9562</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#fff3e0,#ffe0b2)">
+            <span class="product-tag">&#26032;&#21697;</span>
+            <span>&#9200;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#26234;&#33021;&#36816;&#21160;&#25163;&#34920; &#24515;&#29575;&#34880;&#27687;&#30417;&#27979; GPS&#23450;&#20301; &#22810;&#21151;&#33021;&#36816;&#21160;&#25163;&#34920;</div>
+            <div class="product-price">599.00</div>
+            <div class="product-sales">&#24050;&#21334; 6780</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9)">
+            <span class="product-tag">&#38480;&#37327;</span>
+            <span>&#127807;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#26126;&#21069;&#40857;&#20117;&#29305;&#32423;&#32511;&#33590; 2025&#26032;&#33590;&#26149;&#33590;&#31036;&#30418;&#35013; 250g</div>
+            <div class="product-price">158.00</div>
+            <div class="product-sales">&#24050;&#21334; 4321</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#fce4ec,#f8bbd0)">
+            <span class="product-tag">&#28909;&#21334;</span>
+            <span>&#128161;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#21271;&#27431;&#31616;&#32422;LED&#25252;&#30524;&#21488;&#28872; &#21338;&#23460;&#20070;&#25151;&#38405;&#35835;&#23398;&#20064;&#24037;&#20316;&#28872;</div>
+            <div class="product-price">129.00</div>
+            <div class="product-sales">&#24050;&#21334; 1.2&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#e8eaf6,#c5cae9)">
+            <span class="product-tag">&#20248;&#24800;</span>
+            <span>&#129366;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#27599;&#26085;&#22362;&#26524;&#28151;&#21512;&#35013; &#36827;&#21475;&#24178;&#26524;&#20161;&#38646;&#39135;&#31036;&#30418; 30&#21253;&#37327;&#36719;&#35013;</div>
+            <div class="product-price">68.00</div>
+            <div class="product-sales">&#24050;&#21334; 5.6&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#e0f2f1,#b2dfdb)">
+            <span class="product-tag">&#31934;&#36873;</span>
+            <span>&#129516;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#21152;&#21402;&#38450;&#28309;&#29079;&#29080;&#22411; &#20581;&#36523;&#36816;&#21160;&#22411; &#21152;&#23485;&#21152;&#38271;&#21021;&#23398;&#32773;&#19987;&#29992;</div>
+            <div class="product-price">79.00</div>
+            <div class="product-sales">&#24050;&#21334; 3.4&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#efebe9,#d7ccc8)">
+            <span class="product-tag">&#29190;&#27454;</span>
+            <span>&#9749;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">316&#19981;&#38165;&#38050;&#20445;&#28201;&#26479; &#22823;&#23481;&#37327;&#20415;&#25631;&#36710;&#36733;&#27700;&#26479; 500ml</div>
+            <div class="product-price">59.00</div>
+            <div class="product-sales">&#24050;&#21334; 8.9&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#fff8e1,#ffecb3)">
+            <span class="product-tag">&#26032;&#21697;</span>
+            <span>&#128096;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#36879;&#27668;&#36731;&#20415;&#36305;&#27493;&#38795; &#30007;&#22763;&#26149;&#22799;&#32593;&#38754;&#36816;&#21160;&#38795; &#20943;&#38663;&#22238;&#24372;&#36305;&#38795;</div>
+            <div class="product-price">259.00</div>
+            <div class="product-sales">&#24050;&#21334; 2.1&#19975;+</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#eceff1,#cfd8dc)">
+            <span class="product-tag">&#28909;&#21334;</span>
+            <span>&#9000;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#26426;&#26600;&#38190;&#30424; &#38738;&#36724;RGB&#32972;&#20809;&#28216;&#25103;&#30005;&#31452;&#38190;&#30424; 87&#38190;&#28909;&#25554;&#25200;</div>
+            <div class="product-price">349.00</div>
+            <div class="product-sales">&#24050;&#21334; 7890</div>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-image" style="background:linear-gradient(135deg,#f1f8e9,#dcedc8)">
+            <span class="product-tag">&#38480;&#26102;</span>
+            <span>&#129504;</span>
+          </div>
+          <div class="product-info">
+            <div class="product-name">&#36731;&#34179;&#32701;&#32466;&#26381;&#22899; 2025&#20908;&#23395;&#26032;&#27454;&#30701;&#27454;&#20445;&#26626;&#30333;&#40549;&#32670;&#22806;&#22871;</div>
+            <div class="product-price">399.00</div>
+            <div class="product-sales">&#24050;&#21334; 1.5&#19975;+</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a class="footer-link" href="#">&#20851;&#20110;&#25105;&#20204;</a>
+        <a class="footer-link" href="#">&#24110;&#21161;&#20013;&#24515;</a>
+        <a class="footer-link" href="#">&#21830;&#23478;&#20837;&#39373;</a>
+        <a class="footer-link" href="#">&#33829;&#38144;&#20013;&#24515;</a>
+        <a class="footer-link" href="#">&#24230;&#27491;&#20030;&#25253;</a>
+        <a class="footer-link" href="#">&#32852;&#31995;&#23458;&#26381;</a>
+        <a class="footer-link" href="#">&#24320;&#25918;&#24179;&#21488;</a>
+        <a class="footer-link" href="#">&#35802;&#36149;&#25215;&#21697;</a>
+        <a class="footer-link" href="#">&#32852;&#31995;&#25105;&#20204;</a>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-info">
+        <div>&copy; 2025 &#22825;&#29483; Tmall.com &#29256;&#26435;&#25152;&#26377;</div>
+        <div>
+          <a href="#">&#27993;&#20844;&#23433;&#22791;&#26696; 33010000000000&#21495;</a> |
+          <a href="#">&#27993;ICP&#22791;00000000&#21495;</a> |
+          <a href="#">&#22686;&#20540;&#30005;&#20449;&#19994;&#21153;&#32463;&#33829;&#35768;&#21487;&#35777;</a>
+        </div>
+        <div>&#26412;&#39029;&#38754;&#20026;&#28436;&#31034;&#29992;&#36884;&#65292;&#38750;&#30495;&#23454;&#20132;&#26131;&#24179;&#21488;</div>
+      </div>
+      <div class="footer-icons">
+        <span>&#128274; &#23433;&#20840;&#32852;&#30431;</span>
+        <span>&#128737; &#28040;&#36153;&#32773;&#20445;&#38556;</span>
+        <span>&#9989; &#27491;&#21697;&#20445;&#35777;</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
