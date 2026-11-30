@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>天猫官网-理想生活上天猫</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#FF0036;--primary-light:#FF4D6D;--primary-dark:#CC002B;--dark:#333;--gray:#999;--light:#F5F5F5;--white:#fff;--border:#E5E5E5;--card-shadow:0 4px 16px rgba(0,0,0,.06)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--dark);background:var(--light);line-height:1.6}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 16px}
+
+/* Top Bar */
+.topbar{background:var(--dark);color:rgba(255,255,255,.7);font-size:12px;padding:6px 0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center}
+.topbar a{color:rgba(255,255,255,.7);margin-left:16px;transition:color .2s}
+.topbar a:hover{color:var(--white)}
+
+/* Header */
+.header{background:var(--white);padding:16px 0;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.header .container{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:800;color:var(--primary);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.search-wrap{flex:1;display:flex;max-width:640px}
+.search-input{flex:1;display:flex;border:2px solid var(--primary);border-radius:24px;overflow:hidden}
+.search-input input{flex:1;border:none;outline:none;padding:10px 16px;font-size:14px}
+.search-input button{background:var(--primary);color:var(--white);border:none;padding:0 24px;font-size:16px;cursor:pointer;transition:background .2s}
+.search-input button:hover{background:var(--primary-dark)}
+.cart-btn{position:relative;background:none;border:none;font-size:24px;cursor:pointer;padding:8px}
+.cart-btn .badge{position:absolute;top:0;right:0;background:var(--primary);color:var(--white);font-size:10px;border-radius:10px;padding:1px 6px}
+
+/* Nav */
+.main-nav{background:var(--white);border-bottom:1px solid var(--border)}
+.main-nav .container{display:flex;align-items:center;gap:0;overflow-x:auto}
+.main-nav a{padding:12px 20px;font-size:14px;white-space:nowrap;transition:all .2s;border-bottom:2px solid transparent}
+.main-nav a:hover,.main-nav a.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+/* Hero Banner */
+.hero{background:linear-gradient(135deg,#FF0036,#FF6B6B);color:var(--white);padding:48px 0}
+.hero .container{display:flex;align-items:center;gap:40px}
+.hero-content{flex:1}
+.hero h1{font-size:42px;font-weight:800;margin-bottom:12px}
+.hero h1 span{color:#FFD700}
+.hero p{font-size:16px;opacity:.9;margin-bottom:24px}
+.hero .btn{display:inline-block;background:var(--white);color:var(--primary);padding:12px 32px;border-radius:24px;font-weight:600;font-size:16px;transition:all .2s}
+.hero .btn:hover{background:rgba(255,255,255,.9);transform:scale(1.02)}
+.hero-image{width:300px;height:200px;background:rgba(255,255,255,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:80px}
+
+/* Flash Sale */
+.flash-sale{background:var(--white);padding:32px 0;border-top:3px solid var(--primary)}
+.flash-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.flash-header h2{font-size:24px;color:var(--primary)}
+.flash-tag{background:var(--primary);color:var(--white);padding:2px 10px;border-radius:4px;font-size:12px}
+.countdown{margin-left:auto;display:flex;gap:4px;align-items:center;font-size:14px;color:var(--dark)}
+.countdown span{background:var(--dark);color:var(--white);padding:2px 6px;border-radius:4px;font-weight:600}
+.flash-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.flash-item{background:var(--light);border-radius:8px;padding:16px;text-align:center;transition:all .3s;cursor:pointer}
+.flash-item:hover{box-shadow:var(--card-shadow);transform:translateY(-2px)}
+.flash-icon{font-size:48px;margin-bottom:8px}
+.flash-item h3{font-size:14px;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash-price{color:var(--primary);font-size:20px;font-weight:700}
+.flash-original{text-decoration:line-through;color:var(--gray);font-size:12px}
+
+/* Categories */
+.categories{background:var(--white);padding:40px 0;margin-top:16px}
+.cat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cat-item{text-align:center;padding:20px 12px;border-radius:12px;transition:all .3s;cursor:pointer}
+.cat-item:hover{background:var(--light)}
+.cat-icon{font-size:40px;margin-bottom:8px}
+.cat-item h3{font-size:14px;color:var(--dark)}
+.cat-item p{font-size:12px;color:var(--gray)}
+
+/* Products */
+.products{padding:40px 0}
+.products-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.products-header h2{font-size:24px}
+.products-tabs{display:flex;gap:8px}
+.products-tab{padding:6px 16px;border-radius:16px;font-size:13px;cursor:pointer;border:1px solid var(--border);background:var(--white);transition:all .2s}
+.products-tab.active,.products-tab:hover{background:var(--primary);color:var(--white);border-color:var(--primary)}
+.product-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.product-card{background:var(--white);border-radius:12px;overflow:hidden;transition:all .3s;cursor:pointer}
+.product-card:hover{box-shadow:var(--card-shadow);transform:translateY(-4px)}
+.product-img{height:200px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:64px}
+.product-info{padding:12px}
+.product-info h3{font-size:14px;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}
+.product-price{color:var(--primary);font-size:20px;font-weight:700}
+.product-price em{font-style:normal;font-size:12px}
+.product-sold{font-size:12px;color:var(--gray);margin-top:4px}
+.product-tag{display:inline-block;background:#FFF0F3;color:var(--primary);padding:1px 6px;border-radius:4px;font-size:11px;margin-top:4px}
+
+/* Brands */
+.brands{background:var(--white);padding:40px 0}
+.brand-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.brand-item{border:1px solid var(--border);border-radius:8px;padding:24px;text-align:center;transition:all .3s;cursor:pointer}
+.brand-item:hover{border-color:var(--primary);box-shadow:var(--card-shadow)}
+.brand-logo{font-size:36px;margin-bottom:8px}
+.brand-item h3{font-size:14px}
+
+/* Footer */
+.footer{background:var(--dark);color:rgba(255,255,255,.7);padding:48px 0 24px}
+.footer-links{display:flex;justify-content:center;gap:32px;margin-bottom:32px;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.6);font-size:14px;transition:color .2s}
+.footer-links a:hover{color:var(--primary)}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:32px}
+.footer-col h4{color:var(--white);font-size:14px;margin-bottom:12px}
+.footer-col ul{display:flex;flex-direction:column;gap:6px}
+.footer-col a{font-size:13px;color:rgba(255,255,255,.5);transition:color .2s}
+.footer-col a:hover{color:var(--primary)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:12px}
+
+/* Mobile */
+.mobile-menu-btn{display:none;background:none;border:none;font-size:24px;cursor:pointer}
+
+/* Responsive */
+@media(max-width:1199px){
+  .flash-grid,.product-grid{grid-template-columns:repeat(4,1fr)}
+  .cat-grid,.brand-grid{grid-template-columns:repeat(4,1fr)}
+  .hero h1{font-size:36px}
+  .hero-image{display:none}
+}
+@media(max-width:767px){
+  .topbar{display:none}
+  .header .container{gap:12px}
+  .logo{font-size:22px}
+  .search-wrap{order:3;max-width:100%;flex-basis:100%}
+  .main-nav .container{gap:0}
+  .main-nav a{padding:10px 14px;font-size:13px}
+  .hero{padding:32px 0}
+  .hero h1{font-size:28px}
+  .hero p{font-size:14px}
+  .flash-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(3,1fr)}
+  .brand-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+  .products-header{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(max-width:479px){
+  .flash-grid,.product-grid{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="container">
+    <span>喵~ 欢迎来到天猫</span>
+    <div>
+      <a href="#">登录</a>
+      <a href="#">注册</a>
+      <a href="#">我的订单</a>
+      <a href="#">收藏夹</a>
+      <a href="#">卖家中心</a>
+      <a href="#">帮助中心</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="header">
+  <div class="container">
+    <a href="#" class="logo">🐱 天猫</a>
+    <div class="search-wrap">
+      <div class="search-input">
+        <input type="text" placeholder="搜索你想要的好物">
+        <button>🔍</button>
+      </div>
+    </div>
+    <button class="cart-btn">🛒<span class="badge">3</span></button>
+  </div>
+</header>
+
+<!-- Main Nav -->
+<nav class="main-nav">
+  <div class="container">
+    <a href="#" class="active">首页</a>
+    <a href="#">女装</a>
+    <a href="#">男装</a>
+    <a href="#">美妆</a>
+    <a href="#">数码</a>
+    <a href="#">家居</a>
+    <a href="#">母婴</a>
+    <a href="#">食品</a>
+    <a href="#">运动</a>
+    <a href="#">图书</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1>理想生活<span>上新</span>季</h1>
+      <p>百万大牌齐聚，爆款低至 3 折起</p>
+      <a href="#" class="btn">立即抢购 →</a>
+    </div>
+    <div class="hero-image">🎉</div>
+  </div>
+</section>
+
+<!-- Flash Sale -->
+<section class="flash-sale">
+  <div class="container">
+    <div class="flash-header">
+      <h2>⚡ 限时抢购</h2>
+      <span class="flash-tag">HOT</span>
+      <div class="countdown">距结束 <span>02</span>:<span>35</span>:<span>48</span></div>
+    </div>
+    <div class="flash-grid">
+      <div class="flash-item">
+        <div class="flash-icon">📱</div>
+        <h3>新款智能手机</h3>
+        <div class="flash-price">¥2999</div>
+        <div class="flash-original">¥3999</div>
+      </div>
+      <div class="flash-item">
+        <div class="flash-icon">💻</div>
+        <h3>轻薄笔记本电脑</h3>
+        <div class="flash-price">¥4599</div>
+        <div class="flash-original">¥5999</div>
+      </div>
+      <div class="flash-item">
+        <div class="flash-icon">🎧</div>
+        <h3>降噪耳机</h3>
+        <div class="flash-price">¥399</div>
+        <div class="flash-original">¥799</div>
+      </div>
+      <div class="flash-item">
+        <div class="flash-icon">⌚</div>
+        <h3>智能手表</h3>
+        <div class="flash-price">¥1299</div>
+        <div class="flash-original">¥1999</div>
+      </div>
+      <div class="flash-item">
+        <div class="flash-icon">📷</div>
+        <h3>微单相机</h3>
+        <div class="flash-price">¥5499</div>
+        <div class="flash-original">¥6999</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories -->
+<section class="categories">
+  <div class="container">
+    <div class="cat-grid">
+      <div class="cat-item"><div class="cat-icon">👗</div><h3>女装</h3><p>新品上市</p></div>
+      <div class="cat-item"><div class="cat-icon">👔</div><h3>男装</h3><p>品质精选</p></div>
+      <div class="cat-item"><div class="cat-icon">💄</div><h3>美妆</h3><p>大牌正品</p></div>
+      <div class="cat-item"><div class="cat-icon">📱</div><h3>数码</h3><p>爆款直降</p></div>
+      <div class="cat-item"><div class="cat-icon">🏠</div><h3>家居</h3><p>品质生活</p></div>
+      <div class="cat-item"><div class="cat-icon">🍼</div><h3>母婴</h3><p>安全优选</p></div>
+      <div class="cat-item"><div class="cat-icon">🍎</div><h3>食品</h3><p>新鲜直达</p></div>
+      <div class="cat-item"><div class="cat-icon">⚽</div><h3>运动</h3><p>活力满满</p></div>
+      <div class="cat-item"><div class="cat-icon">📚</div><h3>图书</h3><p>知识海洋</p></div>
+      <div class="cat-item"><div class="cat-icon">🐾</div><h3>宠物</h3><p>萌宠好物</p></div>
+      <div class="cat-item"><div class="cat-icon">🚗</div><h3>汽车</h3><p>车品配件</p></div>
+      <div class="cat-item"><div class="cat-icon">🎮</div><h3>游戏</h3><p>畅玩必备</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products">
+  <div class="container">
+    <div class="products-header">
+      <h2>🔥 猜你喜欢</h2>
+      <div class="products-tabs">
+        <span class="products-tab active">综合</span>
+        <span class="products-tab">销量</span>
+        <span class="products-tab">新品</span>
+        <span class="products-tab">价格</span>
+      </div>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img">👜</div>
+        <div class="product-info">
+          <h3>时尚百搭女包 真皮斜挎包</h3>
+          <div class="product-price"><em>¥</em>299</div>
+          <div class="product-sold">已售 2.3万+</div>
+          <span class="product-tag">天猫精选</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">👟</div>
+        <div class="product-info">
+          <h3>运动跑鞋 轻便透气缓震</h3>
+          <div class="product-price"><em>¥</em>459</div>
+          <div class="product-sold">已售 5.1万+</div>
+          <span class="product-tag">爆款</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🧴</div>
+        <div class="product-info">
+          <h3>精华液 补水保湿修护</h3>
+          <div class="product-price"><em>¥</em>189</div>
+          <div class="product-sold">已售 8.7万+</div>
+          <span class="product-tag">限时特惠</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🎒</div>
+        <div class="product-info">
+          <h3>商务双肩包 大容量防水</h3>
+          <div class="product-price"><em>¥</em>199</div>
+          <div class="product-sold">已售 1.5万+</div>
+          <span class="product-tag">新品</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">☕</div>
+        <div class="product-info">
+          <h3>意式咖啡机 家用全自动</h3>
+          <div class="product-price"><em>¥</em>899</div>
+          <div class="product-sold">已售 6800+</div>
+          <span class="product-tag">品质之选</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🕶️</div>
+        <div class="product-info">
+          <h3>偏光太阳镜 防紫外线</h3>
+          <div class="product-price"><em>¥</em>159</div>
+          <div class="product-sold">已售 3.2万+</div>
+          <span class="product-tag">热销</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🧸</div>
+        <div class="product-info">
+          <h3>毛绒玩具 可爱抱枕</h3>
+          <div class="product-price"><em>¥</em>69</div>
+          <div class="product-sold">已售 12万+</div>
+          <span class="product-tag">超值</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🏋️</div>
+        <div class="product-info">
+          <h3>哑铃套装 家用健身器材</h3>
+          <div class="product-price"><em>¥</em>259</div>
+          <div class="product-sold">已售 9200+</div>
+          <span class="product-tag">运动必备</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">📖</div>
+        <div class="product-info">
+          <h3>畅销书套装 经典文学</h3>
+          <div class="product-price"><em>¥</em>89</div>
+          <div class="product-sold">已售 4.5万+</div>
+          <span class="product-tag">满减</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img">🎨</div>
+        <div class="product-info">
+          <h3>水彩颜料套装 专业级</h3>
+          <div class="product-price"><em>¥</em>128</div>
+          <div class="product-sold">已售 7600+</div>
+          <span class="product-tag">艺术家推荐</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Brands -->
+<section class="brands">
+  <div class="container">
+    <div class="products-header">
+      <h2>💎 品牌精选</h2>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-item"><div class="brand-logo">🍎</div><h3>Apple</h3></div>
+      <div class="brand-item"><div class="brand-logo">🏃</div><h3>Nike</h3></div>
+      <div class="brand-item"><div class="brand-logo">💎</div><h3>SWAROVSKI</h3></div>
+      <div class="brand-item"><div class="brand-logo">👑</div><h3>Estée Lauder</h3></div>
+      <div class="brand-item"><div class="brand-logo">🌟</div><h3>LANCÔME</h3></div>
+      <div class="brand-item"><div class="brand-logo">🏠</div><h3>Dyson</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="#">关于天猫</a>
+      <a href="#">帮助中心</a>
+      <a href="#">开放平台</a>
+      <a href="#">诚聘英才</a>
+      <a href="#">联系我们</a>
+      <a href="#">网站地图</a>
+      <a href="#">隐私政策</a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>购物指南</h4>
+        <ul>
+          <li><a href="#">购物流程</a></li>
+          <li><a href="#">会员介绍</a></li>
+          <li><a href="#">常见问题</a></li>
+          <li><a href="#">联系客服</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>配送方式</h4>
+        <ul>
+          <li><a href="#">配送范围</a></li>
+          <li><a href="#">配送费用</a></li>
+          <li><a href="#">验货签收</a></li>
+          <li><a href="#">物流查询</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>售后服务</h4>
+        <ul>
+          <li><a href="#">退换货政策</a></li>
+          <li><a href="#">退款说明</a></li>
+          <li><a href="#">价格保护</a></li>
+          <li><a href="#">发票制度</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>支付方式</h4>
+        <ul>
+          <li><a href="#">在线支付</a></li>
+          <li><a href="#">分期付款</a></li>
+          <li><a href="#">货到付款</a></li>
+          <li><a href="#">公司转账</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 天猫 Tmall.com 版权所有 | 增值电信业务经营许可证 | 浙公网安备</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
