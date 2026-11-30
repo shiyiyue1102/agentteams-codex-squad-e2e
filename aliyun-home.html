@@ -85,81 +85,77 @@ ul{list-style:none}
 .cta{background:var(--gradient);color:var(--white);text-align:center;padding:64px 0}
 .cta h2{font-size:32px;margin-bottom:16px}
 .cta p{font-size:16px;margin-bottom:32px;opacity:.9}
-.cta .btn{background:var(--white);color:var(--primary);padding:12px 40px;font-size:16px;font-weight:600}
-.cta .btn:hover{background:rgba(255,255,255,.9)}
+.cta .btn{background:var(--white);color:var(--primary)}
+.cta .btn:hover{background:#fff3e6}
 
 /* Footer */
 .footer{background:var(--dark);color:rgba(255,255,255,.7);padding:48px 0 24px}
-.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:32px}
-.footer-col h4{color:var(--white);font-size:16px;margin-bottom:16px}
+.footer h4{color:var(--white);margin-bottom:16px;font-size:16px}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .footer-col ul{display:flex;flex-direction:column;gap:8px}
-.footer-col a{font-size:14px;color:rgba(255,255,255,.6);transition:color .2s}
+.footer-col a{font-size:14px;transition:color .2s}
 .footer-col a:hover{color:var(--primary)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:13px}
-
-/* Mobile menu */
-.mobile-menu-btn{display:none;background:none;border:none;color:var(--white);font-size:24px;cursor:pointer}
+.footer-bottom{text-align:center;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
+.footer-bottom p{font-size:13px}
 
 /* Responsive */
-@media(max-width:1199px){
-  .product-grid{grid-template-columns:repeat(3,1fr)}
-  .hero h1{font-size:40px}
+@media(max-width:1024px){
+.product-grid{grid-template-columns:repeat(2,1fr)}
+.feature-grid{grid-template-columns:repeat(2,1fr)}
+.solution-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:repeat(2,1fr)}
+.hero-stats{gap:24px}
+.hero-stat .num{font-size:28px}
 }
-@media(max-width:767px){
-  .header .container{height:auto;padding:12px 16px}
-  .nav{display:none;flex-direction:column;width:100%;padding:12px 0;gap:12px}
-  .nav.open{display:flex}
-  .mobile-menu-btn{display:block}
-  .search-box{display:none}
-  .hero{padding:48px 0}
-  .hero h1{font-size:28px}
-  .hero p{font-size:15px}
-  .hero-stats{flex-direction:column;gap:24px}
-  .product-grid,.feature-grid,.solution-grid{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:repeat(2,1fr)}
-  .section{padding:40px 0}
-  .section-title h2{font-size:24px}
-  .cta h2{font-size:24px}
-}
-@media(max-width:479px){
-  .hero h1{font-size:24px}
-  .footer-grid{grid-template-columns:1fr}
+@media(max-width:768px){
+.hero{padding:48px 0}
+.hero h1{font-size:32px}
+.hero p{font-size:16px}
+.hero-stats{flex-direction:column;gap:16px}
+.nav{display:none}
+.header .container{height:auto;padding:12px 0}
+.header-actions{width:100%;justify-content:flex-end;margin-top:8px}
+.section{padding:40px 0}
+.section-title h2{font-size:24px}
+.product-grid,.feature-grid,.solution-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
+
 <!-- Header -->
 <header class="header">
   <div class="container">
-    <a href="#" class="logo">☁️ <span>阿里云</span></a>
-    <button class="mobile-menu-btn" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+    <div class="logo">☁️ <span>阿里云</span></div>
     <nav class="nav">
       <a href="#">产品</a>
       <a href="#">解决方案</a>
-      <a href="#">定价</a>
       <a href="#">文档</a>
+      <a href="#">定价</a>
       <a href="#">开发者</a>
-      <a href="#">支持与服务</a>
+      <a href="#">支持</a>
     </nav>
     <div class="header-actions">
-      <div class="search-box"><input type="text" placeholder="搜索产品、文档..."></div>
+      <div class="search-box">
+        <input type="text" placeholder="搜索产品或服务">
+      </div>
       <button class="btn btn-outline">登录</button>
       <button class="btn btn-primary">免费注册</button>
     </div>
   </div>
 </header>
-
+<main>
 <!-- Hero -->
 <section class="hero">
   <div class="container">
     <h1>计算，为了<em>无法计算</em>的价值</h1>
-    <p>全球领先的云计算及人工智能科技公司，为200多个国家和地区的企业、开发者和政府机构提供服务</p>
-    <button class="btn btn-primary">立即体验</button>
+    <p>全球领先的云计算及人工智能科技公司，为 200 多个国家和地区的企业和开发者提供安全可靠、性能卓越的云计算服务</p>
+    <button class="btn">立即开始</button>
     <div class="hero-stats">
       <div class="hero-stat"><div class="num">400万+</div><div class="label">付费客户</div></div>
-      <div class="hero-stat"><div class="num">84个</div><div class="label">可用区</div></div>
-      <div class="hero-stat"><div class="num">24个</div><div class="label">地域</div></div>
-      <div class="hero-stat"><div class="num">99.995%</div><div class="label">服务可用性</div></div>
+      <div class="hero-stat"><div class="num">84</div><div class="label">可用区</div></div>
+      <div class="hero-stat"><div class="num">200+</div><div class="label">覆盖国家/地区</div></div>
     </div>
   </div>
 </section>
@@ -169,56 +165,56 @@ ul{list-style:none}
   <div class="container">
     <div class="section-title">
       <h2>热门产品</h2>
-      <p>满足各类业务场景的云计算产品</p>
+      <p>满足各类业务场景的云计算需求</p>
     </div>
     <div class="product-grid">
       <div class="product-card">
-        <span class="product-icon">🖥️</span>
+        <span class="product-icon">💻</span>
         <h3>云服务器 ECS</h3>
-        <p>安全稳定的弹性计算服务，助力业务快速增长</p>
+        <p>弹性可伸缩的计算服务，助您降低 IT 成本，提升运维效率</p>
         <span class="product-tag">爆款</span>
       </div>
       <div class="product-card">
-        <span class="product-icon">💾</span>
+        <span class="product-icon">🗄️</span>
         <h3>对象存储 OSS</h3>
         <p>海量、安全、低成本、高可靠的云存储服务</p>
-        <span class="product-tag">新品</span>
+        <span class="product-tag">高性价比</span>
       </div>
       <div class="product-card">
-        <span class="product-icon">🗄️</span>
+        <span class="product-icon">🗃️</span>
         <h3>云数据库 RDS</h3>
-        <p>稳定可靠、可弹性伸缩的在线数据库服务</p>
-        <span class="product-tag">热销</span>
-      </div>
-      <div class="product-card">
-        <span class="product-icon">🌐</span>
-        <h3>CDN 加速</h3>
-        <p>将源站内容分发至全球节点，提升访问速度</p>
-        <span class="product-tag">免费试用</span>
-      </div>
-      <div class="product-card">
-        <span class="product-icon">🔒</span>
-        <h3>Web 应用防火墙</h3>
-        <p>有效防御 Web 攻击，保障业务安全</p>
-        <span class="product-tag">安全</span>
-      </div>
-      <div class="product-card">
-        <span class="product-icon">🤖</span>
-        <h3>人工智能平台</h3>
-        <p>一站式 AI 开发平台，加速模型落地</p>
-        <span class="product-tag">AI</span>
-      </div>
-      <div class="product-card">
-        <span class="product-icon">📊</span>
-        <h3>大数据计算</h3>
-        <p>快速、完全托管的 TB/PB 级数据仓库解决方案</p>
+        <p>稳定可靠、可伸缩的在线数据库服务，支持 MySQL/PostgreSQL/SQL Server</p>
         <span class="product-tag">企业级</span>
       </div>
       <div class="product-card">
-        <span class="product-icon">🔗</span>
+        <span class="product-icon">🚀</span>
+        <h3>CDN 加速</h3>
+        <p>将源站内容分发至全球节点，提升用户访问速度</p>
+        <span class="product-tag">全球覆盖</span>
+      </div>
+      <div class="product-card">
+        <span class="product-icon">🐳</span>
         <h3>容器服务 ACK</h3>
         <p>高性能可伸缩的容器应用管理和编排服务</p>
         <span class="product-tag">云原生</span>
+      </div>
+      <div class="product-card">
+        <span class="product-icon">🔗</span>
+        <h3>函数计算 FC</h3>
+        <p>事件驱动的全托管 Serverless 计算服务</p>
+        <span class="product-tag">免运维</span>
+      </div>
+      <div class="product-card">
+        <span class="product-icon">🧠</span>
+        <h3>人工智能平台 PAI</h3>
+        <p>一站式机器学习平台，覆盖数据处理、模型训练到部署全流程</p>
+        <span class="product-tag">AI 驱动</span>
+      </div>
+      <div class="product-card">
+        <span class="product-icon">🛡️</span>
+        <h3>Web 应用防火墙</h3>
+        <p>精准防御 Web 攻击，保护您的网站和 API 安全</p>
+        <span class="product-tag">安全防护</span>
       </div>
     </div>
   </div>
@@ -327,7 +323,7 @@ ul{list-style:none}
     <button class="btn">免费试用</button>
   </div>
 </section>
-
+</main>
 <!-- Footer -->
 <footer class="footer">
   <div class="container">
@@ -374,7 +370,7 @@ ul{list-style:none}
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 阿里云计算有限公司 版权所有 | 增值电信业务经营许可证</p>
+      <p>© 2026 阿里云计算有限公司 版权所有 | 增值电信业务经营许可证 | ICP备案号：京ICP备XXXXXXXX号</p>
     </div>
   </div>
 </footer>
