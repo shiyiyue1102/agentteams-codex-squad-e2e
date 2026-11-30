@@ -1,19 +1,946 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开发小队 · 计数器</title>
-<style>
-body{font:16px system-ui;background:#f4f7f6;color:#172c25;margin:0;display:grid;place-items:center;min-height:100vh}
-main{background:white;padding:48px;border-radius:20px;box-shadow:0 10px 40px #19372b15;text-align:center}
-output{display:block;font-size:64px;margin:24px}button{font:inherit;background:#21815d;color:white;border:0;border-radius:10px;padding:12px 30px;cursor:pointer}
-</style>
-<main><h1>点击一次，增加 1</h1><p>AgentTeams 开发小队验证页面</p><output id="count" aria-live="polite">0</output><button id="increment">+1</button></main>
-<script type="module">
-import { increment } from './counter.js';
-const count = document.getElementById('count');
-document.getElementById('increment').addEventListener('click', () => {
-  count.value = String(increment(Number(count.value)));
-});
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>淘宝网 - 淘！我喜欢</title>
+  <style>
+    :root {
+      --taobao-orange: #ff5000;
+      --taobao-orange-dark: #e04800;
+      --taobao-orange-light: #ff7a3d;
+      --bg-primary: #f5f5f5;
+      --bg-white: #ffffff;
+      --text-primary: #333333;
+      --text-secondary: #666666;
+      --text-light: #999999;
+      --border-color: #e5e5e5;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08);
+      --shadow-card-hover: 0 6px 20px rgba(255, 80, 0, 0.15);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --max-width: 1200px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ===== Top Bar ===== */
+    .top-bar {
+      background: var(--text-primary);
+      color: #ccc;
+      font-size: 12px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .top-bar a { color: #ccc; transition: color 0.2s; }
+    .top-bar a:hover { color: #fff; }
+    .top-bar-left, .top-bar-right { display: flex; gap: 16px; }
+
+    /* ===== Header ===== */
+    .header {
+      background: var(--bg-white);
+      padding: 16px 0;
+    }
+    .header-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 20px;
+    }
+    .logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--taobao-orange), var(--taobao-orange-light));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--taobao-orange);
+    }
+    .search-bar {
+      flex: 1;
+      display: flex;
+      max-width: 640px;
+    }
+    .search-bar input {
+      flex: 1;
+      height: 42px;
+      border: 2px solid var(--taobao-orange);
+      border-right: none;
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-bar input:focus { box-shadow: 0 0 0 2px rgba(255, 80, 0, 0.2); }
+    .search-bar button {
+      height: 42px;
+      padding: 0 24px;
+      background: var(--taobao-orange);
+      color: #fff;
+      border: 2px solid var(--taobao-orange);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover { background: var(--taobao-orange-dark); }
+    .header-actions {
+      flex-shrink: 0;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    .header-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: color 0.2s;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .header-action:hover { color: var(--taobao-orange); }
+    .header-action-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ===== Navigation ===== */
+    .nav {
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-color);
+    }
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-item {
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+      position: relative;
+    }
+    .nav-item:hover { color: var(--taobao-orange); }
+    .nav-item.active {
+      color: var(--taobao-orange);
+    }
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 3px;
+      background: var(--taobao-orange);
+      border-radius: 2px;
+    }
+    .nav-category-btn {
+      display: none;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--taobao-orange);
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 12px 18px;
+      color: var(--text-primary);
+    }
+
+    /* ===== Banner ===== */
+    .banner {
+      max-width: var(--max-width);
+      margin: 16px auto;
+      padding: 0 20px;
+    }
+    .banner-inner {
+      background: linear-gradient(135deg, #ff6b35, var(--taobao-orange), #ff3d00);
+      border-radius: var(--radius-lg);
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .banner-inner::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+    }
+    .banner-inner::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      right: 120px;
+      width: 160px;
+      height: 160px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+    }
+    .banner-content { position: relative; z-index: 1; }
+    .banner-title {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .banner-subtitle {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 20px;
+    }
+    .banner-btn {
+      padding: 12px 32px;
+      background: #fff;
+      color: var(--taobao-orange);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .banner-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .banner-tags {
+      display: flex;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .banner-tag {
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      font-size: 13px;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ===== Features ===== */
+    .features {
+      max-width: var(--max-width);
+      margin: 0 auto 16px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .feature-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .feature-icon { font-size: 28px; margin-bottom: 8px; }
+    .feature-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: var(--text-secondary); }
+
+    /* ===== Section ===== */
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto 20px;
+      padding: 0 20px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title-icon { color: var(--taobao-orange); }
+    .section-more {
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .section-more:hover { color: var(--taobao-orange); }
+
+    /* ===== Product Grid ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .product-card {
+      background: var(--bg-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      position: relative;
+    }
+    .product-image-bg-1 { background: linear-gradient(135deg, #fff5f0, #ffe8db); }
+    .product-image-bg-2 { background: linear-gradient(135deg, #f0f5ff, #dbe8ff); }
+    .product-image-bg-3 { background: linear-gradient(135deg, #f0fff4, #dbffe8); }
+    .product-image-bg-4 { background: linear-gradient(135deg, #fff8f0, #ffe8cc); }
+    .product-image-bg-5 { background: linear-gradient(135deg, #f5f0ff, #e8dbff); }
+    .product-image-bg-6 { background: linear-gradient(135deg, #fff0f5, #ffdbec); }
+    .product-image-bg-7 { background: linear-gradient(135deg, #f0faff, #dbf0ff); }
+    .product-image-bg-8 { background: linear-gradient(135deg, #fafff0, #f0ffdb); }
+    .product-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      background: var(--taobao-orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 10px;
+    }
+    .product-info { padding: 12px; }
+    .product-name {
+      font-size: 13px;
+      color: var(--text-primary);
+      line-height: 1.4;
+      height: 36px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      margin-bottom: 8px;
+    }
+    .product-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--taobao-orange);
+      margin-bottom: 4px;
+    }
+    .product-price-symbol { font-size: 13px; }
+    .product-sales { font-size: 11px; color: var(--text-light); margin-bottom: 4px; }
+    .product-shop {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-primary);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-color);
+      margin-top: 32px;
+    }
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 20px;
+    }
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .footer-column h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    .footer-column ul { list-style: none; }
+    .footer-column li { margin-bottom: 8px; }
+    .footer-column a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .footer-column a:hover { color: var(--taobao-orange); }
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-light);
+    }
+    .footer-bottom a { color: var(--text-secondary); transition: color 0.2s; }
+    .footer-bottom a:hover { color: var(--taobao-orange); }
+
+    /* ===== Mobile Menu ===== */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .mobile-menu.active { opacity: 1; visibility: visible; }
+    .mobile-menu-content {
+      width: 280px;
+      height: 100%;
+      background: var(--bg-white);
+      padding: 20px;
+      transform: translateX(-100%);
+      transition: transform 0.3s;
+    }
+    .mobile-menu.active .mobile-menu-content { transform: translateX(0); }
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .mobile-menu-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+    .mobile-menu-item {
+      padding: 12px 8px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .mobile-menu-item:hover { background: var(--bg-primary); }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1199px) {
+      .product-grid { grid-template-columns: repeat(4, 1fr); }
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 991px) {
+      .product-grid { grid-template-columns: repeat(3, 1fr); }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .banner-inner { padding: 36px 28px; }
+      .banner-title { font-size: 26px; }
+      .section-title { font-size: 18px; }
+    }
+    @media (max-width: 767px) {
+      .top-bar { display: none; }
+      .header-inner { gap: 12px; }
+      .header-actions { display: none; }
+      .search-bar { max-width: none; }
+      .nav-inner { display: none; }
+      .nav-category-btn, .mobile-menu-btn { display: block; }
+      .banner-inner { flex-direction: column; text-align: center; padding: 32px 20px; }
+      .banner-tags { justify-content: center; flex-wrap: wrap; }
+      .banner-title { font-size: 22px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .features { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .footer-links { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .section-title { font-size: 18px; }
+    }
+    @media (max-width: 479px) {
+      .logo-icon { width: 40px; height: 40px; font-size: 20px; }
+      .logo-text { font-size: 18px; }
+      .search-bar input { height: 36px; font-size: 13px; }
+      .search-bar button { height: 36px; padding: 0 16px; font-size: 13px; }
+      .banner-title { font-size: 18px; }
+      .banner-subtitle { font-size: 13px; }
+      .product-name { font-size: 12px; height: 34px; }
+      .product-price { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="#">登录</a>
+      <a href="#">注册</a>
+      <a href="#">手机逛淘宝</a>
+    </div>
+    <div class="top-bar-right">
+      <a href="#">我的淘宝</a>
+      <a href="#">购物车</a>
+      <a href="#">收藏夹</a>
+      <a href="#">商家中心</a>
+      <a href="#">联系客服</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">淘</div>
+        <span class="logo-text">淘宝网</span>
+      </div>
+      <form class="search-bar" onsubmit="return false;">
+        <input type="text" placeholder="搜索宝贝、店铺">
+        <button type="submit">搜索</button>
+      </form>
+      <div class="header-actions">
+        <div class="header-action">
+          <div class="header-action-icon">🛒</div>
+          <span>购物车</span>
+        </div>
+        <div class="header-action">
+          <div class="header-action-icon">❤️</div>
+          <span>收藏夹</span>
+        </div>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-item active">首页</div>
+      <div class="nav-item">天猫</div>
+      <div class="nav-item">淘宝直播</div>
+      <div class="nav-item">充值中心</div>
+      <div class="nav-item">飞猪旅行</div>
+      <div class="nav-item">天猫超市</div>
+      <div class="nav-item">淘宝图书</div>
+      <div class="nav-item">淘宝生鲜</div>
+      <div class="nav-item">淘宝时尚</div>
+      <div class="nav-item">淘宝电器</div>
+      <div class="nav-item">淘宝美食</div>
+    </div>
+    <button class="nav-category-btn" onclick="toggleMobileMenu()">☰ 全部分类</button>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenu(event)">
+    <div class="mobile-menu-content" onclick="event.stopPropagation()">
+      <div class="mobile-menu-header">
+        <span style="font-weight: 600; font-size: 16px;">商品分类</span>
+        <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
+      </div>
+      <div class="mobile-menu-nav">
+        <div class="mobile-menu-item">🏠 首页</div>
+        <div class="mobile-menu-item">🏪 天猫</div>
+        <div class="mobile-menu-item">📺 淘宝直播</div>
+        <div class="mobile-menu-item">💳 充值中心</div>
+        <div class="mobile-menu-item">✈️ 飞猪旅行</div>
+        <div class="mobile-menu-item">🛒 天猫超市</div>
+        <div class="mobile-menu-item">📚 淘宝图书</div>
+        <div class="mobile-menu-item">🥬 淘宝生鲜</div>
+        <div class="mobile-menu-item">👗 淘宝时尚</div>
+        <div class="mobile-menu-item">🔌 淘宝电器</div>
+        <div class="mobile-menu-item">🍜 淘宝美食</div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-inner">
+      <div class="banner-content">
+        <h2 class="banner-title">双十一全球狂欢季</h2>
+        <p class="banner-subtitle">全场满300减50 · 跨店满减 · 限时抢购</p>
+        <button class="banner-btn">立即抢购 →</button>
+      </div>
+      <div class="banner-tags">
+        <div class="banner-tag">🔥 爆款直降</div>
+        <div class="banner-tag">🎁 新人礼包</div>
+        <div class="banner-tag">⚡ 限时秒杀</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">限时秒杀</div>
+      <div class="feature-desc">每日精选爆款低价</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">聚划算</div>
+      <div class="feature-desc">品牌团购更划算</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title">天猫精选</div>
+      <div class="feature-desc">品质好物放心购</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">淘宝直播</div>
+      <div class="feature-desc">边看直播边购物</div>
+    </div>
+  </div>
+
+  <!-- Hot Products -->
+  <section class="section">
+    <div class="section-header">
+      <h3 class="section-title">
+        <span class="section-title-icon">🔥</span>
+        猜你喜欢
+      </h3>
+      <a href="#" class="section-more">查看更多 ›</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-image product-image-bg-1">
+          <span>👟</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">运动鞋男春夏新款透气跑步鞋轻便休闲鞋</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>159</div>
+          <div class="product-sales">已售 3.2万+</div>
+          <span class="product-shop">运动旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-2">
+          <span>📱</span>
+          <span class="product-badge">热销</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">华为手机官方旗舰店正品直降5G智能</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>2999</div>
+          <div class="product-sales">已售 1.8万+</div>
+          <span class="product-shop">华为官方旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-3">
+          <span>🎧</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">无线蓝牙耳机降噪高音质超长续航入耳式</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>89</div>
+          <div class="product-sales">已售 5.6万+</div>
+          <span class="product-shop">数码专营</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-4">
+          <span>👗</span>
+          <span class="product-badge">新品</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">法式复古碎花连衣裙女夏显瘦气质长裙</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>129</div>
+          <div class="product-sales">已售 2.1万+</div>
+          <span class="product-shop">女装旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-5">
+          <span>🧸</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">可爱卡通毛绒玩具抱抱熊大号公仔布娃娃</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>39.9</div>
+          <div class="product-sales">已售 8.7万+</div>
+          <span class="product-shop">玩具旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-6">
+          <span>💄</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">口红女正品大牌小众品牌学生款平价</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>59</div>
+          <div class="product-sales">已售 4.5万+</div>
+          <span class="product-shop">美妆旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-7">
+          <span>☕</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">手冲咖啡壶家用滴漏式咖啡机小型全自动</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>199</div>
+          <div class="product-sales">已售 1.3万+</div>
+          <span class="product-shop">家居旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-8">
+          <span>📚</span>
+          <span class="product-badge">限时</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">经典文学名著全套世界名著畅销书籍</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>49.9</div>
+          <div class="product-sales">已售 6.3万+</div>
+          <span class="product-shop">图书专营店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-1">
+          <span>🎮</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">游戏手柄无线蓝牙电脑手机Switch通用</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>79</div>
+          <div class="product-sales">已售 2.9万+</div>
+          <span class="product-shop">游戏外设店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-2">
+          <span>🌂</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">全自动雨伞男女折叠晴雨两用遮阳防晒</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>29.9</div>
+          <div class="product-sales">已售 7.2万+</div>
+          <span class="product-shop">生活家居馆</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Products -->
+  <section class="section">
+    <div class="section-header">
+      <h3 class="section-title">
+        <span class="section-title-icon">⭐</span>
+        热门推荐
+      </h3>
+      <a href="#" class="section-more">查看更多 ›</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-image product-image-bg-5">
+          <span>🏠</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">北欧风格简约台灯卧室床头灯创意护眼LED</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>69.9</div>
+          <div class="product-sales">已售 4.1万+</div>
+          <span class="product-shop">家居旗舰店</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-3">
+          <span>⌚</span>
+          <span class="product-badge">新品</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">智能手表多功能运动计步心率血氧防水手环</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>299</div>
+          <div class="product-sales">已售 7600+</div>
+          <span class="product-shop">智能穿戴</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-1">
+          <span>🎒</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">双肩包男女大容量商务旅行背包电脑包</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>119</div>
+          <div class="product-sales">已售 2.8万+</div>
+          <span class="product-shop">箱包专营</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-8">
+          <span>🧴</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">保湿面霜补水滋润护肤品套装官方旗舰店</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>189</div>
+          <div class="product-sales">已售 3.2万+</div>
+          <span class="product-shop">美妆旗舰</span>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-image product-image-bg-6">
+          <span>🧥</span>
+          <span class="product-badge">限时</span>
+        </div>
+        <div class="product-info">
+          <div class="product-name">冬季加厚保暖羽绒服男士连帽外套防风</div>
+          <div class="product-price"><span class="product-price-symbol">¥</span>399</div>
+          <div class="product-sales">已售 1.1万+</div>
+          <span class="product-shop">男装旗舰</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>购物指南</h4>
+          <ul>
+            <li><a href="#">免费注册</a></li>
+            <li><a href="#">开通支付宝</a></li>
+            <li><a href="#">支付宝充值</a></li>
+            <li><a href="#">买家帮助中心</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>淘宝服务</h4>
+          <ul>
+            <li><a href="#">商家入驻</a></li>
+            <li><a href="#">营销中心</a></li>
+            <li><a href="#">商家帮助中心</a></li>
+            <li><a href="#">开放平台</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>支付方式</h4>
+          <ul>
+            <li><a href="#">支付宝付款</a></li>
+            <li><a href="#">信用卡支付</a></li>
+            <li><a href="#">花呗分期</a></li>
+            <li><a href="#">找朋友帮忙</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>联系我们</h4>
+          <ul>
+            <li><a href="#">消费者热线</a></li>
+            <li><a href="#">在线客服</a></li>
+            <li><a href="#">意见反馈</a></li>
+            <li><a href="#">廉正举报</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>
+          <a href="#">关于淘宝</a> ·
+          <a href="#">合作伙伴</a> ·
+          <a href="#">营销中心</a> ·
+          <a href="#">廉正举报</a> ·
+          <a href="#">友情链接</a> ·
+          <a href="#">法律声明</a> ·
+          <a href="#">隐私政策</a>
+        </div>
+        <div>© 2026 Taobao.com 版权所有（演示页面，仅供学习参考）</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      var menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('active');
+      document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+    }
+    function closeMobileMenu(e) {
+      if (e.target === e.currentTarget) {
+        toggleMobileMenu();
+      }
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var menu = document.getElementById('mobileMenu');
+        if (menu.classList.contains('active')) {
+          toggleMobileMenu();
+        }
+      }
+    });
+  </script>
+
+</body>
 </html>
