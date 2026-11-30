@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>天猫商城 - 品质购物</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #333; }
+    a { text-decoration: none; color: inherit; }
+    .top-bar { background: #333; color: #ccc; font-size: 12px; padding: 6px 0; }
+    .top-bar .container { display: flex; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .top-bar a { color: #ccc; margin-right: 16px; }
+    .top-bar a:hover { color: #ff4400; }
+    .header { background: #fff; border-bottom: 2px solid #ff4400; position: sticky; top: 0; z-index: 100; }
+    .header .container { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 12px 16px; }
+    .logo { font-size: 28px; font-weight: bold; color: #ff4400; }
+    .logo span { color: #333; }
+    .search-box { flex: 1; max-width: 500px; margin: 0 32px; display: flex; }
+    .search-box input { flex: 1; border: 2px solid #ff4400; border-right: none; padding: 8px 12px; border-radius: 20px 0 0 20px; outline: none; font-size: 14px; }
+    .search-box button { background: #ff4400; color: #fff; border: none; padding: 8px 24px; border-radius: 0 20px 20px 0; cursor: pointer; font-size: 14px; }
+    .search-box button:hover { background: #e63e00; }
+    .user-actions { display: flex; gap: 16px; align-items: center; }
+    .user-actions a { font-size: 13px; color: #666; }
+    .user-actions a:hover { color: #ff4400; }
+    .cart-btn { background: #ff4400; color: #fff; padding: 6px 14px; border-radius: 16px; font-size: 13px; }
+    .category-nav { background: #fff; border-bottom: 1px solid #eee; }
+    .category-nav .container { display: flex; max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    .category-nav a { padding: 12px 20px; font-size: 14px; color: #333; transition: color 0.2s; }
+    .category-nav a:hover, .category-nav a.active { color: #ff4400; border-bottom: 2px solid #ff4400; }
+    .hero { max-width: 1200px; margin: 16px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 300px; gap: 16px; }
+    .banner { background: linear-gradient(135deg, #ff6b6b 0%, #ff4400 50%, #ff8c00 100%); border-radius: 12px; padding: 48px 40px; color: #fff; min-height: 280px; display: flex; flex-direction: column; justify-content: center; }
+    .banner h1 { font-size: 32px; margin-bottom: 12px; }
+    .banner p { font-size: 16px; opacity: 0.9; margin-bottom: 24px; }
+    .banner .cta { background: #fff; color: #ff4400; padding: 12px 32px; border-radius: 24px; font-size: 16px; font-weight: bold; display: inline-block; }
+    .side-panel { display: flex; flex-direction: column; gap: 12px; }
+    .side-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 12px; padding: 20px; color: #fff; flex: 1; }
+    .side-card h3 { font-size: 16px; margin-bottom: 8px; }
+    .side-card p { font-size: 13px; opacity: 0.85; }
+    .side-card:nth-child(2) { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .main-content { max-width: 1200px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+    .sidebar { background: #fff; border-radius: 12px; padding: 16px 0; }
+    .sidebar h3 { padding: 0 16px 12px; font-size: 15px; border-bottom: 1px solid #eee; margin-bottom: 8px; }
+    .sidebar a { display: block; padding: 10px 16px; font-size: 13px; color: #555; }
+    .sidebar a:hover { background: #fff0eb; color: #ff4400; }
+    .products { background: #fff; border-radius: 12px; padding: 20px; }
+    .products h2 { font-size: 18px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #ff4400; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+    .product-card { border: 1px solid #f0f0f0; border-radius: 10px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    .product-img { height: 180px; background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .product-info { padding: 12px; }
+    .product-info .title { font-size: 13px; color: #333; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .product-info .price { color: #ff4400; font-size: 18px; font-weight: bold; }
+    .product-info .price .symbol { font-size: 12px; }
+    .product-info .sold { font-size: 11px; color: #999; margin-top: 4px; }
+    .product-info .tag { display: inline-block; background: #fff0eb; color: #ff4400; font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-top: 6px; }
+    .flash-sale { max-width: 1200px; margin: 24px auto; padding: 0 16px; }
+    .flash-sale .header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; background: linear-gradient(90deg, #ff4400 0%, #ff8c00 100%); border-radius: 12px 12px 0 0; color: #fff; }
+    .flash-sale .header h2 { font-size: 18px; }
+    .flash-sale .countdown { font-size: 14px; background: rgba(0,0,0,0.2); padding: 4px 12px; border-radius: 16px; }
+    .flash-sale .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0; background: #fff; border-radius: 0 0 12px 12px; overflow: hidden; }
+    .flash-sale .item { padding: 16px; text-align: center; border-right: 1px solid #f0f0f0; }
+    .flash-sale .item:last-child { border-right: none; }
+    .flash-sale .item .img { width: 120px; height: 120px; background: #f5f5f5; border-radius: 8px; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    .flash-sale .item .price { color: #ff4400; font-size: 16px; font-weight: bold; }
+    .flash-sale .item .original { color: #999; font-size: 12px; text-decoration: line-through; }
+    .flash-sale .item .progress { height: 16px; background: #ffe0d0; border-radius: 8px; margin-top: 8px; position: relative; overflow: hidden; }
+    .flash-sale .item .progress-bar { height: 100%; background: linear-gradient(90deg, #ff4400, #ff8c00); border-radius: 8px; }
+    .flash-sale .item .progress span { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font-size: 10px; color: #fff; line-height: 16px; }
+    .footer { background: #333; color: #aaa; margin-top: 40px; }
+    .footer .container { max-width: 1200px; margin: 0 auto; padding: 40px 16px 20px; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; margin-bottom: 32px; }
+    .footer-col h4 { color: #fff; font-size: 14px; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 12px; color: #999; padding: 4px 0; }
+    .footer-col a:hover { color: #ff4400; }
+    .footer-bottom { border-top: 1px solid #444; padding-top: 16px; text-align: center; font-size: 12px; }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .side-panel { flex-direction: row; }
+      .main-content { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .search-box { margin: 0 12px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .banner h1 { font-size: 24px; }
+      .banner { padding: 32px 24px; min-height: 200px; }
+    }
+    @media (max-width: 480px) {
+      .top-bar { display: none; }
+      .header .container { flex-wrap: wrap; gap: 8px; }
+      .search-box { order: 3; margin: 0; max-width: 100%; flex: 100%; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .product-img { height: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="container">
+      <div><a href="#">天猫首页</a><a href="#">喵鲜生</a><a href="#">医药馆</a></div>
+      <div><a href="#">登录</a><a href="#">注册</a><a href="#">我的收藏</a><a href="#">卖家中心</a></div>
+    </div>
+  </div>
+  <header class="header">
+    <div class="container">
+      <a href="#" class="logo">天猫<span>商城</span></a>
+      <div class="search-box">
+        <input type="text" placeholder="搜索你想要的商品">
+        <button>搜索</button>
+      </div>
+      <div class="user-actions">
+        <a href="#">我的订单</a>
+        <a href="#" class="cart-btn">购物车 (3)</a>
+      </div>
+    </div>
+  </header>
+  <nav class="category-nav">
+    <div class="container">
+      <a href="#" class="active">首页</a>
+      <a href="#">女装</a>
+      <a href="#">男装</a>
+      <a href="#">美妆</a>
+      <a href="#">母婴</a>
+      <a href="#">食品</a>
+      <a href="#">家居</a>
+      <a href="#">数码</a>
+      <a href="#">运动</a>
+      <a href="#">图书</a>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="banner">
+      <h1>双十一狂欢节</h1>
+      <p>全场满300减50 限时抢购进行中</p>
+      <a href="#" class="cta">立即抢购 →</a>
+    </div>
+    <div class="side-panel">
+      <div class="side-card">
+        <h3>新人专享</h3>
+        <p>注册即领188元大礼包</p>
+      </div>
+      <div class="side-card">
+        <h3>品牌闪购</h3>
+        <p>大牌限时折扣 低至3折</p>
+      </div>
+    </div>
+  </section>
+  <div class="main-content">
+    <aside class="sidebar">
+      <h3>热门分类</h3>
+      <a href="#">手机数码</a>
+      <a href="#">电脑办公</a>
+      <a href="#">家用电器</a>
+      <a href="#">服装鞋包</a>
+      <a href="#">美妆个护</a>
+      <a href="#">母婴玩具</a>
+      <a href="#">食品生鲜</a>
+      <a href="#">家居家装</a>
+      <a href="#">运动户外</a>
+      <a href="#">图书文娱</a>
+    </aside>
+    <section class="products">
+      <h2>🔥 热销推荐</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #ffecd2, #fcb69f);">📱</div>
+          <div class="product-info">
+            <div class="title">【新品】5G智能手机 骁龙8Gen3</div>
+            <div class="price"><span class="symbol">¥</span>3999</div>
+            <div class="sold">已售 2.3万+</div>
+            <span class="tag">官方旗舰</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #a8edea, #fed6e3);">💻</div>
+          <div class="product-info">
+            <div class="title">轻薄笔记本电脑 14英寸 2K屏</div>
+            <div class="price"><span class="symbol">¥</span>4599</div>
+            <div class="sold">已售 8762</div>
+            <span class="tag">限时特惠</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #fbc2eb, #a6c1ee);">👗</div>
+          <div class="product-info">
+            <div class="title">秋季新款连衣裙 法式复古风</div>
+            <div class="price"><span class="symbol">¥</span>299</div>
+            <div class="sold">已售 1.5万+</div>
+            <span class="tag">天猫精选</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #d4fc79, #96e6a1);">🧴</div>
+          <div class="product-info">
+            <div class="title">护肤精华套装 补水保湿修护</div>
+            <div class="price"><span class="symbol">¥</span>199</div>
+            <div class="sold">已售 3.2万+</div>
+            <span class="tag">进口好物</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #ffeaa7, #dfe6e9);">🎧</div>
+          <div class="product-info">
+            <div class="title">无线降噪耳机 蓝牙5.3 长续航</div>
+            <div class="price"><span class="symbol">¥</span>599</div>
+            <div class="sold">已售 9823</div>
+            <span class="tag">品牌直营</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #f093fb, #f5576c);">👟</div>
+          <div class="product-info">
+            <div class="title">运动跑步鞋 透气减震轻便</div>
+            <div class="price"><span class="symbol">¥</span>359</div>
+            <div class="sold">已售 2.1万+</div>
+            <span class="tag">爆款直降</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">🧸</div>
+          <div class="product-info">
+            <div class="title">儿童益智积木玩具 100粒装</div>
+            <div class="price"><span class="symbol">¥</span>89</div>
+            <div class="sold">已售 4.6万+</div>
+            <span class="tag">母婴优选</span>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="product-img" style="background: linear-gradient(135deg, #43e97b, #38f9d);">🍎</div>
+          <div class="product-info">
+            <div class="title">新疆阿克苏冰糖心苹果 5斤装</div>
+            <div class="price"><span class="symbol">¥</span>39</div>
+            <div class="sold">已售 5.8万+</div>
+            <span class="tag">产地直发</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="flash-sale">
+    <div class="header">
+      <h2>⚡ 限时抢购</h2>
+      <span class="countdown">距结束 02:34:56</span>
+    </div>
+    <div class="grid">
+      <div class="item">
+        <div class="img">🎒</div>
+        <div class="price">¥129</div>
+        <div class="original">¥399</div>
+        <div class="progress"><div class="progress-bar" style="width:78%"></div><span>已抢78%</span></div>
+      </div>
+      <div class="item">
+        <div class="img">⌚</div>
+        <div class="price">¥899</div>
+        <div class="original">¥1999</div>
+        <div class="progress"><div class="progress-bar" style="width:92%"></div><span>已抢92%</span></div>
+      </div>
+      <div class="item">
+        <div class="img">📷</div>
+        <div class="price">¥2499</div>
+        <div class="original">¥4299</div>
+        <div class="progress"><div class="progress-bar" style="width:65%"></div><span>已抢65%</span></div>
+      </div>
+      <div class="item">
+        <div class="img">🎮</div>
+        <div class="price">¥1999</div>
+        <div class="original">¥3499</div>
+        <div class="progress"><div class="progress-bar" style="width:85%"></div><span>已抢85%</span></div>
+      </div>
+      <div class="item">
+        <div class="img">☕</div>
+        <div class="price">¥69</div>
+        <div class="original">¥169</div>
+        <div class="progress"><div class="progress-bar" style="width:56%"></div><span>已抢56%</span></div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>购物指南</h4>
+          <a href="#">购物流程</a>
+          <a href="#">会员介绍</a>
+          <a href="#">常见问题</a>
+        </div>
+        <div class="footer-col">
+          <h4>配送方式</h4>
+          <a href="#">配送范围</a>
+          <a href="#">配送费用</a>
+          <a href="#">验货签收</a>
+        </div>
+        <div class="footer-col">
+          <h4>售后服务</h4>
+          <a href="#">退换货政策</a>
+          <a href="#">价格保护</a>
+          <a href="#">发票制度</a>
+        </div>
+        <div class="footer-col">
+          <h4>关于我们</h4>
+          <a href="#">公司介绍</a>
+          <a href="#">联系我们</a>
+          <a href="#">加入我们</a>
+        </div>
+        <div class="footer-col">
+          <h4>合作招商</h4>
+          <a href="#">商家入驻</a>
+          <a href="#">广告服务</a>
+          <a href="#">友情链接</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 天猫商城 版权所有 | 此页面仅用于技术演示，非真实商业网站</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
