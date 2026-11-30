@@ -1,19 +1,690 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>开发小队 · 计数器</title>
-<style>
-body{font:16px system-ui;background:#f4f7f6;color:#172c25;margin:0;display:grid;place-items:center;min-height:100vh}
-main{background:white;padding:48px;border-radius:20px;box-shadow:0 10px 40px #19372b15;text-align:center}
-output{display:block;font-size:64px;margin:24px}button{font:inherit;background:#21815d;color:white;border:0;border-radius:10px;padding:12px 30px;cursor:pointer}
-</style>
-<main><h1>点击一次，增加 1</h1><p>AgentTeams 开发小队验证页面</p><output id="count" aria-live="polite">0</output><button id="increment">+1</button></main>
-<script type="module">
-import { increment } from './counter.js';
-const count = document.getElementById('count');
-document.getElementById('increment').addEventListener('click', () => {
-  count.value = String(increment(Number(count.value)));
-});
-</script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿里云 - 上云就上阿里云</title>
+  <meta name="description" content="阿里云提供弹性计算、数据库、存储、人工智能等云计算服务">
+  <style>
+    /* ===== CSS Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333333;
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #0070CC; text-decoration: none; }
+    a:hover { color: #FF6A00; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+
+    /* ===== Color Variables (for reference) ===== */
+    /* --primary-orange: #FF6A00; --primary-blue: #0070CC;
+       --dark-bg: #1A1A2E; --light-bg: #F5F7FA;
+       --text-primary: #333333; --text-secondary: #666666; --white: #FFFFFF; */
+
+    /* ===== Navigation ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #1A1A2E;
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .nav-logo:hover { color: #FF6A00; }
+    .nav-logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #FF6A00, #FF8C38);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      color: #fff;
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: #FF6A00; }
+    .nav-actions { display: flex; gap: 12px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+    }
+    .btn-outline:hover { border-color: #FF6A00; color: #FF6A00; }
+    .btn-primary {
+      background: #FF6A00;
+      color: #fff;
+    }
+    .btn-primary:hover { background: #E55D00; color: #fff; }
+    .btn-blue {
+      background: #0070CC;
+      color: #fff;
+    }
+    .btn-blue:hover { background: #005FA8; color: #fff; }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ===== Hero Banner ===== */
+    .hero {
+      background: linear-gradient(135deg, #1A1A2E 0%, #16213E 40%, #0F3460 100%);
+      color: #fff;
+      padding: 80px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255,106,0,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0,112,204,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+    .hero-content { flex: 1; max-width: 600px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,106,0,0.15);
+      color: #FF6A00;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: #FF6A00; }
+    .hero-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-buttons .btn { padding: 12px 32px; font-size: 16px; }
+    .hero-visual {
+      flex: 1;
+      max-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-graphic {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, rgba(255,106,0,0.08), rgba(0,112,204,0.12));
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-graphic::before {
+      content: "☁️";
+      font-size: 80px;
+      opacity: 0.6;
+    }
+
+    /* ===== Section Common ===== */
+    .section { padding: 72px 0; }
+    .section-alt { background: #F5F7FA; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1A1A2E;
+    }
+    .section-title p {
+      font-size: 16px;
+      color: #666666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* ===== Products ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid #E8ECF0;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+      border-color: #FF6A00;
+    }
+    .product-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 20px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    .product-icon.orange { background: linear-gradient(135deg, #FF6A00, #FF9A44); color: #fff; }
+    .product-icon.blue   { background: linear-gradient(135deg, #0070CC, #3399FF); color: #fff; }
+    .product-icon.green  { background: linear-gradient(135deg, #00A870, #33CC99); color: #fff; }
+    .product-icon.purple { background: linear-gradient(135deg, #7B42F6, #A066FF); color: #fff; }
+    .product-card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #1A1A2E;
+    }
+    .product-card p {
+      font-size: 14px;
+      color: #666666;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .product-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0070CC;
+    }
+    .product-link:hover { color: #FF6A00; }
+
+    /* ===== Advantages ===== */
+    .advantages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .advantage-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .advantage-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF3E8, #FFE4CC);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .advantage-text h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1A1A2E;
+    }
+    .advantage-text p {
+      font-size: 14px;
+      color: #666666;
+      line-height: 1.6;
+    }
+
+    /* ===== Stats ===== */
+    .stats {
+      background: linear-gradient(135deg, #1A1A2E 0%, #0F3460 100%);
+      color: #fff;
+      padding: 64px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+    .stat-item h3 {
+      font-size: 42px;
+      font-weight: 700;
+      color: #FF6A00;
+      margin-bottom: 4px;
+    }
+    .stat-item p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* ===== CTA ===== */
+    .cta {
+      text-align: center;
+      padding: 72px 0;
+      background: linear-gradient(180deg, #F5F7FA 0%, #fff 100%);
+    }
+    .cta h2 {
+      font-size: 30px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1A1A2E;
+    }
+    .cta p {
+      font-size: 16px;
+      color: #666666;
+      margin-bottom: 32px;
+    }
+    .cta .btn { padding: 14px 40px; font-size: 16px; }
+
+    /* ===== Footer ===== */
+    .footer {
+      background: #1A1A2E;
+      color: rgba(255,255,255,0.7);
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+    .footer-brand p { font-size: 14px; line-height: 1.7; }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover { color: #FF6A00; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ===== Responsive: Tablet ===== */
+    @media (max-width: 1199px) {
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 36px; }
+    }
+
+    /* ===== Responsive: Mobile ===== */
+    @media (max-width: 767px) {
+      .nav-links, .nav-actions { display: none; }
+      .hamburger { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: #1A1A2E;
+        padding: 20px 16px;
+        gap: 16px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      }
+      .nav-actions.open {
+        display: flex;
+        position: absolute;
+        top: calc(60px + var(--nav-links-h, 200px));
+        left: 0;
+        right: 0;
+        background: #1A1A2E;
+        padding: 0 16px 20px;
+        justify-content: center;
+      }
+      .hero { padding: 48px 0 64px; }
+      .hero .container { flex-direction: column; text-align: center; }
+      .hero h1 { font-size: 28px; }
+      .hero-desc { font-size: 15px; }
+      .hero-buttons { justify-content: center; }
+      .hero-visual { max-width: 320px; }
+      .section { padding: 48px 0; }
+      .section-title h2 { font-size: 24px; }
+      .products-grid { grid-template-columns: 1fr; }
+      .advantages-grid { grid-template-columns: 1fr; gap: 24px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="navbar" role="navigation" aria-label="主导航">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon">A</span>
+        阿里云
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#">产品</a>
+        <a href="#">解决方案</a>
+        <a href="#">定价</a>
+        <a href="#">文档</a>
+        <a href="#">支持与服务</a>
+        <a href="#">合作伙伴</a>
+      </div>
+      <div class="nav-actions" id="navActions">
+        <a href="#" class="btn btn-outline">登录</a>
+        <a href="#" class="btn btn-primary">免费注册</a>
+        <a href="#" class="btn btn-blue">控制台</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="菜单" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero Banner ===== -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">🔥 限时特惠</span>
+        <h1>上云就上<span>阿里云</span></h1>
+        <p class="hero-desc">
+          全球领先的云计算及人工智能科技公司，提供云服务器、数据库、存储、人工智能等全方位云服务，助力企业数字化转型。
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">免费试用</a>
+          <a href="#" class="btn btn-outline">联系销售</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-graphic" role="img" aria-label="阿里云云计算可视化"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Products ===== -->
+  <main>
+    <section class="section" aria-labelledby="products-heading">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="products-heading">核心产品</h2>
+          <p>丰富的云计算产品矩阵，满足各种业务场景需求</p>
+        </div>
+        <div class="products-grid">
+          <!-- ECS -->
+          <article class="product-card">
+            <div class="product-icon orange">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>云服务器 ECS</h3>
+            <p>弹性可扩展的计算服务，安全可靠、简单易用，助力快速部署业务应用</p>
+            <a href="#" class="product-link">了解详情 →</a>
+          </article>
+          <!-- Database -->
+          <article class="product-card">
+            <div class="product-icon blue">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h3>云数据库 RDS</h3>
+            <p>支持 MySQL、PostgreSQL、SQL Server 等，高性能、高可用、自动备份</p>
+            <a href="#" class="product-link">了解详情 →</a>
+          </article>
+          <!-- Storage -->
+          <article class="product-card">
+            <div class="product-icon green">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>对象存储 OSS</h3>
+            <p>海量、安全、低成本的云存储服务，适用于数据湖、网站备份、大数据分析</p>
+            <a href="#" class="product-link">了解详情 →</a>
+          </article>
+          <!-- AI -->
+          <article class="product-card">
+            <div class="product-icon purple">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.1-.9 2-2 2h-4a2 2 0 0 1-2-2 4 4 0 0 1 4-4z"/><path d="M12 8v4"/><circle cx="12" cy="16" r="4"/><path d="M8 16h8"/></svg>
+            </div>
+            <h3>人工智能 PAI</h3>
+            <p>一站式机器学习平台，覆盖数据处理、模型训练、部署全流程，赋能智能业务</p>
+            <a href="#" class="product-link">了解详情 →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Advantages ===== -->
+    <section class="section section-alt" aria-labelledby="advantages-heading">
+      <div class="container">
+        <div class="section-title">
+          <h2 id="advantages-heading">为什么选择阿里云</h2>
+          <p>全球基础设施，安全合规保障，专业技术支持</p>
+        </div>
+        <div class="advantages-grid">
+          <div class="advantage-item">
+            <div class="advantage-icon">🛡️</div>
+            <div class="advantage-text">
+              <h3>安全合规</h3>
+              <p>通过全球多项安全认证，提供多层次安全防护，保障数据隐私与业务安全</p>
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🌍</div>
+            <div class="advantage-text">
+              <h3>全球节点</h3>
+              <p>覆盖全球 30+ 地域、89+ 可用区，就近部署降低延迟，加速全球业务拓展</p>
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">⚡</div>
+            <div class="advantage-text">
+              <h3>弹性伸缩</h3>
+              <p>按需使用、按量付费，自动弹性扩缩容，轻松应对业务峰值和流量突增</p>
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🔧</div>
+            <div class="advantage-text">
+              <h3>稳定可靠</h3>
+              <p>99.995% 服务可用性 SLA 保障，多可用区容灾架构，业务持续不中断</p>
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">💰</div>
+            <div class="advantage-text">
+              <h3>成本优化</h3>
+              <p>丰富的计费方式（包年包月、按量付费、抢占式实例），帮助企业降本增效</p>
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">🤝</div>
+            <div class="advantage-text">
+              <h3>专业服务</h3>
+              <p>7×24 小时技术支持，专属架构师一对一服务，工单平均响应时间 &lt; 30 分钟</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section class="stats" aria-label="数据统计">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>400万+</h3>
+            <p>全球付费用户</p>
+          </div>
+          <div class="stat-item">
+            <h3>89+</h3>
+            <p>全球可用区</p>
+          </div>
+          <div class="stat-item">
+            <h3>99.995%</h3>
+            <p>服务可用性 SLA</p>
+          </div>
+          <div class="stat-item">
+            <h3>200+</h3>
+            <p>云产品与服务</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta" aria-labelledby="cta-heading">
+      <div class="container">
+        <h2 id="cta-heading">立即开启您的云端之旅</h2>
+        <p>新用户专享免费试用，体验领先的云计算服务</p>
+        <a href="#" class="btn btn-primary">立即注册</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="nav-logo-icon">A</span>
+            阿里云
+          </a>
+          <p>阿里云——阿里巴巴集团旗下公司，全球领先的云计算及人工智能科技公司。提供云服务器、云数据库、云安全等云计算服务。</p>
+        </div>
+        <div class="footer-col">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="#">云服务器 ECS</a></li>
+            <li><a href="#">云数据库 RDS</a></li>
+            <li><a href="#">对象存储 OSS</a></li>
+            <li><a href="#">CDN 加速</a></li>
+            <li><a href="#">人工智能 PAI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>支持</h4>
+          <ul>
+            <li><a href="#">文档中心</a></li>
+            <li><a href="#">开发者社区</a></li>
+            <li><a href="#">工单系统</a></li>
+            <li><a href="#">智能在线</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>关于</h4>
+          <ul>
+            <li><a href="#">公司介绍</a></li>
+            <li><a href="#">新闻动态</a></li>
+            <li><a href="#">加入我们</a></li>
+            <li><a href="#">法律声明</a></li>
+            <li><a href="#">隐私政策</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 阿里云计算有限公司 版权所有</span>
+        <span>增值电信业务经营许可证 · 京ICP备XXXXXXXX号</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // Hamburger menu toggle
+    (function() {
+      var hamburger = document.getElementById('hamburger');
+      var navLinks = document.getElementById('navLinks');
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function() {
+          var isOpen = navLinks.classList.toggle('open');
+          hamburger.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
+  </script>
+</body>
 </html>
