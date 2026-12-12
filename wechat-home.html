@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: #EDEDED;
+      color: #191919;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* ========== 顶部导航栏 ========== */
+    .header {
+      background-color: #EDEDED;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 100;
+    }
+
+    .status-bar {
+      height: 20px;
+      background-color: #EDEDED;
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 44px;
+      padding: 0 16px;
+      background-color: #EDEDED;
+    }
+
+    .nav-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #191919;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      cursor: pointer;
+    }
+
+    /* 搜索图标 */
+    .icon-search {
+      position: relative;
+    }
+
+    .icon-search::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid #191919;
+      border-radius: 50%;
+    }
+
+    .icon-search::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 6px;
+      height: 2px;
+      background-color: #191919;
+      transform: rotate(45deg);
+      transform-origin: left;
+    }
+
+    /* + 图标 */
+    .icon-plus {
+      position: relative;
+    }
+
+    .icon-plus::before,
+    .icon-plus::after {
+      content: "";
+      position: absolute;
+      background-color: #191919;
+      border-radius: 1px;
+    }
+
+    .icon-plus::before {
+      top: 50%;
+      left: 4px;
+      width: 16px;
+      height: 2px;
+      transform: translateY(-50%);
+    }
+
+    .icon-plus::after {
+      left: 50%;
+      top: 4px;
+      width: 2px;
+      height: 16px;
+      transform: translateX(-50%);
+    }
+
+    /* ========== 搜索栏 ========== */
+    .search-bar {
+      padding: 8px 12px;
+      background-color: #EDEDED;
+      position: fixed;
+      top: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 99;
+    }
+
+    .search-input {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      border-radius: 6px;
+      height: 36px;
+      gap: 8px;
+    }
+
+    .search-icon-small {
+      width: 16px;
+      height: 16px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .search-icon-small::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 10px;
+      height: 10px;
+      border: 1.5px solid #B2B2B2;
+      border-radius: 50%;
+    }
+
+    .search-icon-small::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      right: 1px;
+      width: 5px;
+      height: 1.5px;
+      background-color: #B2B2B2;
+      transform: rotate(45deg);
+      transform-origin: left;
+    }
+
+    .search-text {
+      font-size: 15px;
+      color: #B2B2B2;
+    }
+
+    /* ========== 聊天列表 ========== */
+    .chat-list {
+      padding-top: 116px;
+      padding-bottom: 56px;
+      background-color: #FFFFFF;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #FFFFFF;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .chat-item:active {
+      background-color: #ECECEC;
+    }
+
+    .chat-item::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 76px;
+      right: 0;
+      height: 1px;
+      background-color: #E5E5E5;
+    }
+
+    .chat-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      margin-right: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    .chat-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-name {
+      font-size: 16px;
+      color: #191919;
+      font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chat-time {
+      font-size: 12px;
+      color: #B2B2B2;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    .chat-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-message {
+      font-size: 14px;
+      color: #B2B2B2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .chat-badge {
+      min-width: 18px;
+      height: 18px;
+      background-color: #F44;
+      color: #FFFFFF;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      border-radius: 9px;
+      padding: 0 4px;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    /* 置顶标记 */
+    .chat-pin {
+      font-size: 12px;
+      color: #B2B2B2;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ========== 底部 TabBar ========== */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 56px;
+      background-color: #F7F7F7;
+      border-top: 1px solid #D9D9D9;
+      display: flex;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .tab-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .tab-icon {
+      width: 24px;
+      height: 24px;
+      margin-bottom: 2px;
+      position: relative;
+    }
+
+    .tab-label {
+      font-size: 10px;
+      color: #191919;
+    }
+
+    .tab-item.active .tab-label {
+      color: #07C160;
+    }
+
+    /* 微信图标 - 对话气泡 */
+    .tab-icon-wechat::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 14px;
+      background-color: #07C160;
+      border-radius: 3px;
+    }
+
+    .tab-icon-wechat::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 6px;
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid #07C160;
+    }
+
+    /* 通讯录图标 - 人像 */
+    .tab-icon-contacts::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border: 2px solid #191919;
+      border-radius: 50%;
+    }
+
+    .tab-icon-contacts::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 16px;
+      height: 8px;
+      border: 2px solid #191919;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .tab-item.active .tab-icon-contacts::before {
+      border-color: #07C160;
+    }
+
+    .tab-item.active .tab-icon-contacts::after {
+      border-color: #07C160;
+    }
+
+    /* 发现图标 - 指南针 */
+    .tab-icon-discover {
+      border: 2px solid #191919;
+      border-radius: 50%;
+      width: 20px !important;
+      height: 20px !important;
+    }
+
+    .tab-icon-discover::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      border: 2px solid #191919;
+      border-radius: 50%;
+    }
+
+    .tab-item.active .tab-icon-discover {
+      border-color: #07C160;
+    }
+
+    .tab-item.active .tab-icon-discover::before {
+      border-color: #07C160;
+    }
+
+    /* 我图标 - 人像 */
+    .tab-icon-me::before {
+      content: "";
+      position: absolute;
+      top: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border: 2px solid #191919;
+      border-radius: 50%;
+    }
+
+    .tab-icon-me::after {
+      content: "";
+      position: absolute;
+      bottom: 1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 8px;
+      border: 2px solid #191919;
+      border-radius: 7px 7px 0 0;
+    }
+
+    .tab-item.active .tab-icon-me::before {
+      border-color: #07C160;
+    }
+
+    .tab-item.active .tab-icon-me::after {
+      border-color: #07C160;
+    }
+
+    /* Tab 未读红点 */
+    .tab-badge {
+      position: absolute;
+      top: 0;
+      right: 50%;
+      transform: translateX(14px);
+      min-width: 16px;
+      height: 16px;
+      background-color: #F44;
+      color: #FFFFFF;
+      font-size: 10px;
+      line-height: 16px;
+      text-align: center;
+      border-radius: 8px;
+      padding: 0 3px;
+    }
+
+    .tab-dot {
+      position: absolute;
+      top: 2px;
+      right: 50%;
+      transform: translateX(10px);
+      width: 8px;
+      height: 8px;
+      background-color: #F44;
+      border-radius: 50%;
+    }
+
+    /* ========== 响应式 ========== */
+    @media (max-width: 480px) {
+      .header,
+      .search-bar {
+        left: 0;
+        transform: none;
+      }
+
+      .tab-bar {
+        left: 0;
+        transform: none;
+      }
+    }
+
+    @media (min-width: 481px) {
+      body {
+        border-left: 1px solid #D9D9D9;
+        border-right: 1px solid #D9D9D9;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="header">
+    <div class="status-bar"></div>
+    <nav class="nav-bar">
+      <span class="nav-title">微信(8)</span>
+      <div class="nav-actions">
+        <div class="nav-icon icon-search" title="搜索"></div>
+        <div class="nav-icon icon-plus" title="添加"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 搜索栏 -->
+  <div class="search-bar">
+    <div class="search-input">
+      <div class="search-icon-small"></div>
+      <span class="search-text">搜索</span>
+    </div>
+  </div>
+
+  <!-- 聊天列表 -->
+  <main class="chat-list">
+    <!-- 文件传输助手 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #5F9DE5;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 2l5 5h-5V4zM8 17h8v-2H8v2zm0-4h8v-2H8v2z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">文件传输助手</span>
+          <span class="chat-time">14:25</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">[文件] 工作报告.pdf</span>
+          <span class="chat-pin">置顶</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 张三 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #F5A623;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 4-7 8-7s8 3 8 7H4z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">张三</span>
+          <span class="chat-time">13:42</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">好的，明天下午三点开会</span>
+          <span class="chat-badge">3</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 微信群 - 项目组 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #07C160;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <circle cx="9" cy="8" r="3"/>
+          <circle cx="15" cy="8" r="3"/>
+          <path d="M3 18c0-3 3-5 6-5s6 2 6 5H3zm8-3c0-3 3-5 6-5s6 2 6 5h-6c-2 0-3-1-3-1s-1 1-3 1H3z" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">项目组(12)</span>
+          <span class="chat-time">12:08</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">李四: 需求文档已经更新了，大家看一下</span>
+          <span class="chat-badge">12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 微信支付 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #07C160;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2C6.48 2 2 6 2 11c0 2.76 1.12 5.26 2.94 7.06L4 22l3.76-2.07c1.23.34 2.53.57 3.88.57h.36c-.11-.35-.18-.72-.18-1.1 0-3.48 3.06-6.3 6.84-6.3.24 0 .47.01.7.04C18.3 7.54 15.52 2 12 2zm-2.5 8a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm5 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">微信支付</span>
+          <span class="chat-time">昨天</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">微信支付凭证</span>
+          <span class="chat-dot" style="width:8px;height:8px;background:#F44;border-radius:50%;margin-left:8px;flex-shrink:0;"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 李四 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #E85D75;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 4-7 8-7s8 3 8 7H4z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">李四</span>
+          <span class="chat-time">昨天</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">周末一起吃饭吗？</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 订阅号消息 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #576B95;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <rect x="4" y="4" width="16" height="16" rx="2"/>
+          <line x1="8" y1="9" x2="16" y2="9" stroke="white" stroke-width="1.5"/>
+          <line x1="8" y1="13" x2="14" y2="13" stroke="white" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">订阅号消息</span>
+          <span class="chat-time">昨天</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">3条新消息</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 王五 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #8B5CF6;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 4-7 8-7s8 3 8 7H4z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">王五</span>
+          <span class="chat-time">周二</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">[图片]</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 腾讯新闻 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #FF6B35;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <path d="M3 3h18v18H3V3zm2 2v4h6V5H5zm8 0v4h6V5h-6zM5 11v8h6v-8H5zm8 0v8h6v-8h-6z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">腾讯新闻</span>
+          <span class="chat-time">周一</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">今日科技资讯速览...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 赵六 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #3B82F6;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-4 4-7 8-7s8 3 8 7H4z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">赵六</span>
+          <span class="chat-time">12/10</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">收到，谢谢！</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 微信团队 -->
+    <div class="chat-item">
+      <div class="chat-avatar" style="background-color: #07C160;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+        </svg>
+      </div>
+      <div class="chat-content">
+        <div class="chat-top">
+          <span class="chat-name">微信团队</span>
+          <span class="chat-time">12/08</span>
+        </div>
+        <div class="chat-bottom">
+          <span class="chat-message">当前版本为最新版本</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部 TabBar -->
+  <footer class="tab-bar">
+    <div class="tab-item active">
+      <div class="tab-icon tab-icon-wechat"></div>
+      <span class="tab-label">微信</span>
+      <span class="tab-badge">25</span>
+    </div>
+    <div class="tab-item">
+      <div class="tab-icon tab-icon-contacts"></div>
+      <span class="tab-label">通讯录</span>
+    </div>
+    <div class="tab-item">
+      <div class="tab-icon tab-icon-discover"></div>
+      <span class="tab-label">发现</span>
+      <span class="tab-dot"></span>
+    </div>
+    <div class="tab-item">
+      <div class="tab-icon tab-icon-me"></div>
+      <span class="tab-label">我</span>
+    </div>
+  </footer>
+</body>
+</html>
